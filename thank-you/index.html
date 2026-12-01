@@ -172,7 +172,28 @@ img { max-width: 100%; display: block; }
   background-color: #000;
   max-width: 100%;
 }
-.video video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.video iframe { width: 100%; height: 100%; display: block; border: 0; }
+.video__poster {
+  position: relative; display: block; width: 100%; height: 100%;
+  background-color: #000;
+}
+.video__poster img {
+  width: 100%; height: 100%; display: block; object-fit: cover;
+}
+.video__play {
+  position: absolute; top: 50%; left: 50%;
+  width: 72px; height: 72px; margin: -36px 0 0 -36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background-color: var(--color-clay);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.3s var(--ease-editorial), transform 0.3s var(--ease-editorial);
+}
+.video__play svg { width: 30px; height: 30px; margin-left: 4px; fill: var(--color-on-accent); }
+.video__poster:hover .video__play,
+.video__poster:focus-visible .video__play {
+  background-color: var(--color-clay-dark); transform: scale(1.06);
+}
 
 .thanks__next {
   margin: 0 auto var(--space-md);
@@ -288,20 +309,39 @@ img { max-width: 100%; display: block; }
 
     </div>
 
-    <!-- Hosted on Cloudinary. q_auto serves a ~9 MB encode of the 95 MB
-         original. No autoplay: browsers block unmuted autoplay, and a video
-         that starts talking on its own is hostile on a confirmation page. -->
+    <!-- Hosted on Google Drive. The thumbnail shows first; clicking it swaps
+         in the Drive player, so the page doesn't load the player until the
+         visitor asks for it. Without JavaScript the link opens the video on
+         Drive. -->
     <div class="video">
-      <video
-        controls
-        playsinline
-        preload="metadata"
-        poster="https://res.cloudinary.com/de0iy9a1o/video/upload/so_0,w_720/v1792016318/Thank_you_video_2_qkepgt.jpg"
-        width="1080" height="1920"
-        aria-label="A message from Distinct Designs Construction">
-        <source src="https://res.cloudinary.com/de0iy9a1o/video/upload/q_auto/v1792016318/Thank_you_video_2_qkepgt.mp4" type="video/mp4">
-      </video>
+      <a class="video__poster"
+         href="https://drive.google.com/file/d/1SbQLoOLFnj8iZJ097MBoin1OV0cgTWaU/view"
+         data-embed="https://drive.google.com/file/d/1SbQLoOLFnj8iZJ097MBoin1OV0cgTWaU/preview"
+         target="_blank" rel="noopener"
+         aria-label="Play a message from Distinct Designs Construction">
+        <img src="https://drive.google.com/thumbnail?id=1SbQLoOLFnj8iZJ097MBoin1OV0cgTWaU&amp;sz=w1080"
+             alt="" width="1080" height="1920" loading="eager"
+             onerror="this.style.visibility='hidden'">
+        <span class="video__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
     </div>
+    <script>
+    (function () {
+      var a = document.querySelector(".video__poster");
+      if (!a) return;
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var f = document.createElement("iframe");
+        f.src = a.getAttribute("data-embed");
+        f.title = "A message from Distinct Designs Construction";
+        f.allow = "autoplay; fullscreen";
+        f.allowFullscreen = true;
+        a.replaceWith(f);
+      });
+    })();
+    </script>
 
   </div>
 </main>
