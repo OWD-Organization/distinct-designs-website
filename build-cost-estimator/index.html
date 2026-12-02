@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Cost Estimator | Distinct Designs Construction</title>
+<meta name="description" content="See an all-in planning range for your custom home in the High Desert or Coachella Valley in about four minutes, plus our free Planning Guide. CA Lic. #1145786.">
+<link rel="canonical" href="https://distinctdesignsconstruction.com/build-cost-estimator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Distinct Designs Construction">
+<meta property="og:title" content="What will your custom home in the desert really cost?">
+<meta property="og:description" content="See an all-in planning range for your custom home in the High Desert or Coachella Valley in about four minutes, plus our free Planning Guide. CA Lic. #1145786.">
+<meta property="og:url" content="https://distinctdesignsconstruction.com/build-cost-estimator/">
+<meta property="og:image" content="https://distinctdesignsconstruction.com/images/site/Custom-Desert-Home.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add("js-reveal");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["HomeAndConstructionBusiness", "GeneralContractor"], "@id": "https://distinctdesignsconstruction.com/#business", "name": "Distinct Designs Construction", "url": "https://distinctdesignsconstruction.com/", "description": "Luxury custom homes, whole-home remodels, and guest houses and ADUs across the Coachella Valley and High Desert. CA Lic. #1145786.", "telephone": "+1-760-221-4290", "email": "nick@distinctdesignspro.com", "logo": "https://distinctdesignsconstruction.com/images/site/DD-logo-full.webp", "image": "https://distinctdesignsconstruction.com/images/site/Custom-Desert-Home.webp", "address": {"@type": "PostalAddress", "addressLocality": "Yucca Valley", "addressRegion": "CA", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Palm Springs"}, {"@type": "City", "name": "Rancho Mirage"}, {"@type": "City", "name": "Palm Desert"}, {"@type": "City", "name": "Indian Wells"}, {"@type": "City", "name": "La Quinta"}, {"@type": "City", "name": "Yucca Valley"}, {"@type": "City", "name": "Joshua Tree"}, {"@type": "City", "name": "Pioneertown"}, {"@type": "Place", "name": "Coachella Valley"}, {"@type": "Place", "name": "High Desert"}], "sameAs": ["https://www.instagram.com/distinctdesignsconst/", "https://www.facebook.com/profile.php?id=61561101665757", "https://www.yelp.com/biz/distinct-designs-yucca-valley-6"]}</script>
+<!-- Google tag (GA4 G-ZN3C7W7TY1 + Google tag GT-PLHFGS6K) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZN3C7W7TY1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-ZN3C7W7TY1");gtag("config","GT-PLHFGS6K");</script>
+<!-- Meta (Facebook) Pixel 2036241113908440 -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","2036241113908440");fbq("track","PageView");</script>
+<style>
+/* Build cost estimator (/build-cost-estimator/). Everything is scoped to
+   #estimator so the app's short class names never touch the rest of the site. */
+.estimator-section { background: var(--color-bg-sand); padding: var(--space-lg) var(--space-sm) var(--space-xl); }
+#estimator {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--color-bg);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.1);
+  padding: var(--space-md) var(--space-sm) var(--space-lg);
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+}
+@media (min-width: 720px) {
+  .estimator-section { padding: var(--space-xl) var(--space-md) var(--space-2xl); }
+  #estimator { padding: var(--space-lg) var(--space-lg) var(--space-lg); }
+}
+#estimator :focus-visible { outline: 2px solid var(--color-clay-dark); outline-offset: 3px; border-radius: 4px; }
+#estimator button { font: inherit; color: inherit; }
+#estimator p { margin: 0; }
+
+/* header + progress */
+#estimator .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; min-height: 20px; }
+#estimator .brand { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-clay-text); }
+#estimator .count { font-size: var(--fs-small); color: var(--color-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#estimator .dim { position: relative; height: 18px; margin: 0 2px 30px; }
+#estimator .dim[hidden] { display: none; }
+#estimator .dim-line { position: absolute; left: 0; right: 0; top: 8px; height: 1px; background: var(--color-hairline); }
+#estimator .dim-fill { position: absolute; left: 0; top: 7px; height: 3px; width: 0; background: var(--color-clay); transition: width 0.35s ease; }
+#estimator .dim-tick { position: absolute; top: 2px; width: 1px; height: 14px; background: var(--color-hairline); transform: translateX(-0.5px) rotate(45deg); }
+#estimator .dim-tick.done { background: var(--color-clay-dark); }
+
+/* question */
+#estimator #stage { outline: none; }
+#estimator .sec { font-size: var(--fs-small); font-weight: 600; color: var(--color-clay-text); margin-bottom: 10px; }
+#estimator .q { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.1; letter-spacing: -0.005em; color: var(--color-text); margin: 0 0 10px; }
+#estimator .sub { font-size: 1rem; color: var(--color-text-muted); max-width: 36em; margin-bottom: 22px; }
+#estimator .q + .opts, #estimator .q + .slide { margin-top: 22px; }
+#estimator .opts { display: flex; flex-direction: column; gap: 10px; }
+#estimator .opt { display: flex; align-items: flex-start; gap: 14px; width: 100%; text-align: left; background: var(--color-bg); border: 1px solid var(--color-hairline); border-radius: 8px; padding: 15px 16px; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+@media (hover: hover) { #estimator .opt:hover { border-color: #aebacb; background: #f7f9fb; } }
+#estimator .opt[aria-pressed="true"] { border-color: var(--color-clay); background: #fbf8f1; box-shadow: inset 0 0 0 1px var(--color-clay); }
+#estimator .mark { flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 1.5px solid #9aa6b6; display: grid; place-items: center; transition: background-color 0.15s, border-color 0.15s; }
+#estimator .multi .mark { border-radius: 5px; }
+#estimator .mark svg { width: 12px; height: 12px; opacity: 0; }
+#estimator .opt[aria-pressed="true"] .mark { background: var(--color-clay); border-color: var(--color-clay); }
+#estimator .opt[aria-pressed="true"] .mark svg { opacity: 1; }
+#estimator .o-body { display: block; min-width: 0; }
+#estimator .o-name { display: block; font-weight: 600; font-size: 1rem; line-height: 1.35; color: var(--color-text); }
+#estimator .o-desc { display: block; font-size: 0.9rem; color: var(--color-text-muted); margin-top: 3px; line-height: 1.45; }
+#estimator .tag { display: inline-block; font-size: 0.72rem; font-weight: 600; line-height: 1.5; padding: 1px 8px; border-radius: 999px; margin-left: 8px; vertical-align: 1px; white-space: nowrap; }
+#estimator .t-std { background: #eef1f5; color: var(--color-text-muted); }
+#estimator .t-up { background: #e3ebf5; color: #2c4a6e; }
+#estimator .t-est { background: var(--color-charcoal); color: var(--color-clay); }
+#estimator .t-pop { background: #f5eddc; color: var(--color-clay-text); }
+#estimator .t-pref { background: #e6f1e8; color: #2f6b3d; }
+
+/* square footage */
+#estimator .slide { margin-top: 8px; }
+#estimator .sval { font-family: var(--font-display); font-size: 3.2rem; font-weight: 500; line-height: 1; color: var(--color-text); font-variant-numeric: lining-nums tabular-nums; }
+#estimator .sval small { font-family: var(--font-body); font-size: 1rem; color: var(--color-text-muted); font-weight: 500; margin-left: 8px; }
+#estimator .srow { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+#estimator .srow input { flex: 1; min-width: 0; }
+#estimator .nudge { flex: 0 0 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-hairline); background: var(--color-bg); font-size: 22px; line-height: 1; cursor: pointer; color: var(--color-text); }
+#estimator .nudge:hover { border-color: var(--color-clay); }
+#estimator input[type=range] { -webkit-appearance: none; appearance: none; height: 30px; background: transparent; cursor: pointer; }
+#estimator input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--color-clay) var(--p, 17%), var(--color-hairline) var(--p, 17%)); }
+#estimator input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11.5px; border-radius: 50%; background: var(--color-clay); border: 5px solid #fff; box-shadow: 0 0 0 1px var(--color-clay-dark); }
+#estimator input[type=range]::-moz-range-track { height: 3px; border-radius: 3px; background: var(--color-hairline); }
+#estimator input[type=range]::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--color-clay); }
+#estimator input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--color-clay); border: 5px solid #fff; box-shadow: 0 0 0 1px var(--color-clay-dark); }
+#estimator .ticks { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--color-text-muted); margin: 6px 56px 0; }
+
+/* buttons and links */
+#estimator .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; }
+#estimator .btn { padding: 1rem 1.75rem; font-size: var(--fs-small); cursor: pointer; text-align: center; }
+#estimator .btn:disabled { opacity: 0.35; cursor: default; }
+#estimator .btn.wide { width: 100%; white-space: normal; }
+#estimator .link { background: none; border: 0; cursor: pointer; color: var(--color-text-muted); font-size: 0.95rem; font-weight: 500; padding: 10px 2px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-hairline); }
+#estimator .link:hover { color: var(--color-text); }
+#estimator .skip { display: block; margin: 12px auto 0; }
+
+/* intro */
+#estimator .intro .q { font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.02; letter-spacing: -0.01em; margin: 6px 0 18px; }
+#estimator .lede { font-size: 1.1rem; color: var(--color-text-muted); max-width: 33em; }
+#estimator .gets { list-style: none; margin: 28px 0; border-top: 1px solid var(--color-hairline); }
+#estimator .gets li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--color-hairline); }
+#estimator .gets li::before { content: ""; width: 7px; height: 7px; margin: 8px 0 0 3px; background: var(--color-clay-dark); transform: rotate(45deg); }
+#estimator .gets b { display: block; font-weight: 600; font-size: 1rem; color: var(--color-text); }
+#estimator .gets span { display: block; font-size: 0.92rem; color: var(--color-text-muted); margin-top: 2px; }
+#estimator .fine { font-size: 0.9rem; color: var(--color-text-muted); margin-top: 14px; }
+#estimator .resume { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+
+/* contact step */
+#estimator .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 24px; }
+@media (max-width: 520px) { #estimator .form { grid-template-columns: 1fr; } }
+#estimator .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+#estimator .field.full { grid-column: 1 / -1; }
+#estimator .field label { font-size: 0.9rem; font-weight: 600; color: var(--color-text); }
+#estimator .field input { width: 100%; background: var(--color-bg); border: 1px solid #aebacb; border-radius: var(--radius); padding: 13px 14px; font: 16px var(--font-body); color: var(--color-text); }
+#estimator .field input:focus { outline: none; border-color: var(--color-clay-dark); box-shadow: 0 0 0 1px var(--color-clay-dark); }
+#estimator .field input[aria-invalid="true"] { border-color: #b3261e; }
+#estimator .err { font-size: 0.85rem; color: #b3261e; }
+#estimator .err:empty { display: none; }
+#estimator .consent { grid-column: 1 / -1; font-size: 0.8rem; line-height: 1.5; color: var(--color-text-muted); }
+#estimator .form .btn { grid-column: 1 / -1; margin-top: 4px; }
+#estimator .back-row { margin-top: 10px; }
+
+/* result */
+#estimator .hello { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.4rem); line-height: 1.12; color: var(--color-text); margin: 0 0 26px; }
+#estimator .span-cap { font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 12px; }
+#estimator .span-figs { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+#estimator .fig { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 10vw, 4rem); line-height: 0.95; color: var(--color-text); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+#estimator .span-line { position: relative; height: 1px; background: var(--color-clay-dark); margin-top: 16px; }
+#estimator .span-line::before, #estimator .span-line::after { content: ""; position: absolute; top: -9px; width: 1px; height: 19px; background: var(--color-clay-dark); transform: rotate(45deg); }
+#estimator .span-line::before { left: 0; }
+#estimator .span-line::after { right: 0; }
+#estimator .psf { font-size: 1rem; color: var(--color-text-muted); margin-top: 16px; }
+#estimator .psf b { color: var(--color-text); font-weight: 600; }
+#estimator .fit { margin-top: 18px; padding: 14px 16px; background: #f7f9fb; border-left: 2px solid var(--color-clay); border-radius: 0 8px 8px 0; font-size: 0.95rem; color: var(--color-text); }
+#estimator .fit.above { border-left-color: #c47a2c; }
+#estimator .recap { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--color-hairline); font-size: 0.92rem; color: var(--color-text-muted); }
+#estimator .recap p + p { margin-top: 8px; }
+#estimator .recap strong { color: var(--color-text); font-weight: 600; }
+#estimator .note { font-size: 0.9rem; color: var(--color-text-muted); margin-top: 12px; }
+#estimator .h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.9rem; line-height: 1.15; color: var(--color-text); margin: 40px 0 6px; }
+#estimator .steps { list-style: none; counter-reset: s; margin-top: 10px; padding: 0; }
+#estimator .steps li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 15px 0; border-top: 1px solid var(--color-hairline); }
+#estimator .steps li::before { counter-increment: s; content: counter(s); font-family: var(--font-display); font-size: 1.5rem; line-height: 1.1; color: var(--color-clay-text); }
+#estimator .steps b { display: block; font-size: 1rem; font-weight: 600; color: var(--color-text); }
+#estimator .steps span { display: block; font-size: 0.92rem; color: var(--color-text-muted); margin-top: 2px; }
+#estimator .offer { margin-top: 28px; background: var(--color-charcoal); border-radius: 8px; padding: 18px 18px 16px; }
+#estimator .offer b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; line-height: 1.22; color: var(--color-clay); margin-bottom: 6px; }
+#estimator .offer span { font-size: 0.92rem; color: var(--color-text-on-dark-muted); }
+#estimator .call { margin-top: 30px; }
+#estimator .call p { font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 12px; }
+#estimator .sign { margin-top: 24px; font-size: 0.92rem; color: var(--color-text-muted); }
+#estimator .after { margin-top: 6px; }
+
+/* trust row */
+#estimator .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--color-hairline); font-size: 0.85rem; color: var(--color-text-muted); }
+#estimator .trust b { color: var(--color-text); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { #estimator * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2036241113908440&amp;ev=PageView&amp;noscript=1"></noscript>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" id="site-nav">
+  <div class="site-nav__inner">
+    <a href="../" class="site-nav__logo">
+      <img src="../images/logo-distinct-designs.webp" alt="Distinct Designs Construction" width="350" height="128">
+    </a>
+    <a class="btn btn--nav-primary site-nav__call" href="tel:+17602214290" aria-label="Call (760) 221-4290">
+      <svg class="site-nav__call-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+      <span>Call</span>
+    </a>
+    <nav class="site-nav__links" aria-label="Primary">
+      <div class="nav-dropdown">
+      <button type="button" class="nav-item nav-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="homes-menu">Luxury Custom Homes</button>
+      <div class="nav-dropdown__panel" id="homes-menu" role="menu" aria-label="Luxury Custom Homes">
+        <a class="nav-subitem" role="menuitem" href="../services/custom-home-build/">Custom Homes</a><a class="nav-subitem" role="menuitem" href="../services/custom-adu/">Guest Houses &amp; ADUs</a>
+      </div>
+    </div><a class="nav-item" href="../services/whole-home-remodel/">Luxury Remodels</a><a class="nav-item" href="../projects/">Portfolio</a><a class="nav-item" href="../our-process/">Our Process</a><div class="nav-dropdown">
+      <button type="button" class="nav-item nav-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="areas-menu">Service Areas</button>
+      <div class="nav-dropdown__panel" id="areas-menu" role="menu" aria-label="Service Areas">
+        <a class="nav-subitem" role="menuitem" href="../service-areas/palm-springs/">Palm Springs</a><a class="nav-subitem" role="menuitem" href="../service-areas/rancho-mirage/">Rancho Mirage</a><a class="nav-subitem" role="menuitem" href="../service-areas/palm-desert/">Palm Desert</a><a class="nav-subitem" role="menuitem" href="../service-areas/indian-wells/">Indian Wells</a><a class="nav-subitem" role="menuitem" href="../service-areas/la-quinta/">La Quinta</a><a class="nav-subitem" role="menuitem" href="../service-areas/yucca-valley/">Yucca Valley</a><a class="nav-subitem" role="menuitem" href="../service-areas/joshua-tree/">Joshua Tree</a>
+      </div>
+    </div><a class="nav-item" href="../about/">About</a>
+    </nav>
+    <div class="site-nav__actions">
+      <a class="btn btn--nav" href="tel:+17602214290">(760) 221-4290</a>
+      <a class="btn btn--nav-primary" href="../start-your-journey/">Start Your Journey</a>
+    </div>
+    <button class="site-nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav__mobile">
+      <span class="site-nav__toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="site-nav__toggle-label">Menu</span>
+    </button>
+  </div>
+  <nav class="site-nav__mobile" id="site-nav__mobile" aria-label="Mobile">
+    <div class="nav-dropdown is-open">
+      <button type="button" class="nav-item nav-dropdown__toggle" aria-expanded="true" aria-haspopup="true" aria-controls="homes-menu-mobile">Luxury Custom Homes</button>
+      <div class="nav-dropdown__panel" id="homes-menu-mobile" role="menu" aria-label="Luxury Custom Homes">
+        <a class="nav-subitem" role="menuitem" href="../services/custom-home-build/">Custom Homes</a><a class="nav-subitem" role="menuitem" href="../services/custom-adu/">Guest Houses &amp; ADUs</a>
+      </div>
+    </div><a class="nav-item" href="../services/whole-home-remodel/">Luxury Remodels</a><a class="nav-item" href="../projects/">Portfolio</a><a class="nav-item" href="../our-process/">Our Process</a><div class="nav-dropdown">
+      <button type="button" class="nav-item nav-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="areas-menu-mobile">Service Areas</button>
+      <div class="nav-dropdown__panel" id="areas-menu-mobile" role="menu" aria-label="Service Areas">
+        <a class="nav-subitem" role="menuitem" href="../service-areas/palm-springs/">Palm Springs</a><a class="nav-subitem" role="menuitem" href="../service-areas/rancho-mirage/">Rancho Mirage</a><a class="nav-subitem" role="menuitem" href="../service-areas/palm-desert/">Palm Desert</a><a class="nav-subitem" role="menuitem" href="../service-areas/indian-wells/">Indian Wells</a><a class="nav-subitem" role="menuitem" href="../service-areas/la-quinta/">La Quinta</a><a class="nav-subitem" role="menuitem" href="../service-areas/yucca-valley/">Yucca Valley</a><a class="nav-subitem" role="menuitem" href="../service-areas/joshua-tree/">Joshua Tree</a>
+      </div>
+    </div><a class="nav-item" href="../about/">About</a><a class="btn btn--nav" href="tel:+17602214290">(760) 221-4290</a><a class="btn btn--primary" href="../start-your-journey/">Start Your Journey</a>
+  </nav>
+</header>
+<main id="main">
+<section class="estimator-section">
+  <div id="estimator">
+    <div class="top">
+      <p class="brand">Build cost estimator</p>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <div class="dim" id="dim" aria-hidden="true" hidden></div>
+    <div id="stage" tabindex="-1">
+      <noscript><p class="sub">This estimator needs JavaScript turned on. Call us at (760) 221-4290 and we'll walk you through your number.</p></noscript>
+    </div>
+    <div class="trust">
+      <div><b>Third-generation</b> builder</div>
+      <div><b>18 years</b> building in the desert</div>
+      <div><b>Fixed-price</b> contracts, no cost-plus</div>
+      <div>CA License <b>#1145786</b></div>
+    </div>
+  </div>
+</section>
+</main><footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__cols">
+      <div>
+        <img class="site-footer__logo" src="../images/site/distinct-web-white-300x112.png" alt="Distinct Designs Construction" width="300" height="112" loading="lazy">
+        <p class="site-footer__brand site-footer__company">Distinct Designs Construction · CA Lic. #1145786 · General liability &amp; workers' comp insured</p>
+        <p>Yucca Valley, CA · <a href="tel:+17602214290">(760) 221-4290</a> · <a href="mailto:nick@distinctdesignspro.com">nick@distinctdesignspro.com</a></p>
+        <p><a href="https://www.instagram.com/distinctdesignsconst/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61561101665757">Facebook</a> · <a href="https://www.yelp.com/biz/distinct-designs-yucca-valley-6">Yelp</a></p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <nav aria-label="Footer"><a href="../services/">Services</a><a href="../services/custom-home-build/">Custom Homes</a><a href="../services/custom-adu/">Guest Houses &amp; ADUs</a><a href="../services/whole-home-remodel/">Luxury Remodels</a><a href="../projects/">Portfolio</a><a href="../our-process/">Our Process</a><a href="../about/">About</a><a href="../planning-guide/">Planning Guide</a><a href="../partners/">Partners</a><a href="../start-your-journey/">Start Your Journey</a><a href="../privacy-policy/">Privacy</a><a href="../opt-out-preferences/">Opt-out preferences</a></nav>
+      </div>
+      <div>
+        <h2>Where we build</h2>
+        <p><a class="city-link" href="../service-areas/palm-springs/">Palm Springs</a> · <a class="city-link" href="../service-areas/rancho-mirage/">Rancho Mirage</a> · <a class="city-link" href="../service-areas/palm-desert/">Palm Desert</a> · <a class="city-link" href="../service-areas/indian-wells/">Indian Wells</a> · <a class="city-link" href="../service-areas/la-quinta/">La Quinta</a> · <a class="city-link" href="../service-areas/yucca-valley/">Yucca Valley</a> · <a class="city-link" href="../service-areas/joshua-tree/">Joshua Tree</a> · Pioneertown, and across the Coachella Valley and High Desert.</p>
+      </div>
+    </div>
+  </div>
+  <p class="site-footer__legal">&copy; <span id="year"></span> Distinct Designs Construction. All rights reserved. CA Lic. #1145786.</p>
+</footer>
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged project photograph">
+  <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" id="lightbox-img" alt="" width="1200" height="900">
+    <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+  </figure>
+</dialog>
+<script src="../script.js"></script>
+<script>
+/* =====================================================================
+   SETTINGS: the only lines that need editing (see notes at top of file)
+   ===================================================================== */
+const CONFIG = {
+  GHL_WEBHOOK_URL: 'PASTE_GHL_INBOUND_WEBHOOK_URL_HERE',
+  PHONE_DISPLAY:   '760-221-4290',
+  PHONE_TEL:       '+17602214290',
+  SHOW_WARRANTY_OFFER: true,   // set to false the day the fifth build contract signs
+  DESIGN_PRECON_PERCENT: 3.05, // design & pre-construction (architecture, engineering, civil, admin) as % of the house price
+  DESIGN_PRECON_MIN:  30500,   // never less than this; 3.05% of a 2,000 sq ft Signature home is $30,500
+  PERMIT_AGENCY_FEES: 16000    // permits and agency fees (planning figure)
+};
+
+/* ---------- Meta Pixel: loaded site-wide in <head>; this only adds events ---------- */
+function track(name, data){ try { if (window.fbq) fbq('track', name, data || {}); } catch (e) {} }
+
+/* ---------- ad attribution carried into GHL ---------- */
+const UTM = (function(){
+  const out = {};
+  try {
+    const p = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(k => { const v = p.get(k); if (v) out[k] = v; });
+  } catch (e) {}
+  return out;
+})();
+
+/* =====================================================================
+   QUESTIONS
+   b = tag (std Standard, up Upgrade, est Estate, pop Most requested)
+   cost = add-on amount   r = wording used in the estimate recap
+   none = a None button on a select-all question (tapping it clears the other picks)
+   ===================================================================== */
+const STEPS = [
+  /* Your land & vision */
+  { id:'land', k:'Land', section:'Your land & vision', type:'single',
+    q:'Do you already own the land?', sub:'Where you are with your land shapes both your number and your next step.',
+    opts:[ {v:'Yes, I own it'}, {v:'In escrow'}, {v:'Still searching', d:'We can evaluate a lot with you before you buy.'} ] },
+  { id:'area', k:'Building in', section:'Your land & vision', type:'single',
+    q:'Where are you building?', sub:'We build across the High Desert and the Coachella Valley.',
+    opts:[ {v:'High Desert', d:'Yucca Valley, Joshua Tree, Pioneertown, Morongo Valley'},
+           {v:'Coachella Valley', d:'Palm Springs, Rancho Mirage, Palm Desert, Indian Wells, La Quinta'},
+           {v:'Elsewhere in Southern California'}, {v:'Still deciding'} ] },
+  { id:'budget', k:'Construction budget', section:'Your land & vision', type:'single',
+    q:'What is your estimated construction budget?', sub:'Not counting land. A ballpark is fine.',
+    opts:[ {v:'$400K to $600K',min:4e5,max:6e5}, {v:'$600K to $800K',min:6e5,max:8e5}, {v:'$800K to $1M',min:8e5,max:1e6},
+           {v:'$1M to $2M',min:1e6,max:2e6}, {v:'$2M to $4M',min:2e6,max:4e6}, {v:'$4M+',min:4e6,max:Infinity} ] },
+  { id:'purpose', k:'Purpose', section:'Your land & vision', type:'single',
+    q:'What is the purpose of this build?',
+    opts:[ {v:'Primary residence'}, {v:'Second or vacation home'}, {v:'Investment property'}, {v:'Resale or spec build'} ] },
+  { id:'residence', k:'Lives in', section:'Your land & vision', type:'single',
+    q:'Where do you live today?', sub:'It helps us plan how we keep you updated while we build.',
+    opts:[ {v:'Here in the desert'}, {v:'Elsewhere in California'}, {v:'Out of state'} ] },
+
+  /* Size & structure */
+  { id:'sqft', k:'Living space (sq ft)', section:'Size & structure', type:'slider',
+    q:'How large is the home you’re planning?', sub:'Living space only. Garages, casitas, and covered patios come later.',
+    min:1500, max:10000, step:100, def:3000 },
+  { id:'stories', k:'Stories', section:'Size & structure', type:'single',
+    q:'How many stories?',
+    opts:[ {v:'Single story',mod:1}, {v:'1.5 stories',mod:1.03}, {v:'Two story',mod:1.05,d:'A modest structural premium on a smaller foundation footprint.'} ] },
+  { id:'foundation', k:'Foundation', section:'Size & structure', type:'single',
+    q:'What will your site call for at the foundation?', sub:'Desert soils and slope decide this. We confirm it with a soils report before your price is set.',
+    opts:[ {v:'Standard slab-on-grade',b:'std',cost:0},
+           {v:'Engineered or post-tension slab',b:'up',cost:18000,d:'For expansive or sandy soils.',r:'Engineered slab'},
+           {v:'Stepped foundation for a sloped lot',b:'est',cost:45000,r:'Stepped foundation'},
+           {v:'Not sure yet',cost:0,d:'We’ll confirm it on site.'} ] },
+  { id:'garage', k:'Garage', section:'Size & structure', type:'single',
+    q:'Garage configuration?',
+    opts:[ {v:'2-car',b:'std',cost:0}, {v:'3-car',cost:18000,r:'3-car garage'}, {v:'4-car',b:'up',cost:35000,r:'4-car garage'}, {v:'RV or shop garage',b:'est',cost:55000} ] },
+
+  /* Features & systems */
+  { id:'pool', k:'Pool', section:'Features & systems', type:'single',
+    q:'Pool and water features?',
+    opts:[ {v:'No pool',b:'std',cost:0}, {v:'Pool',cost:85000}, {v:'Pool and spa',b:'pop',cost:105000},
+           {v:'Resort pool, spa, and water features',b:'est',cost:175000,r:'Resort pool and spa'} ] },
+  { id:'fireplaces', k:'Fireplaces', section:'Features & systems', type:'single',
+    q:'Fireplaces?', sub:'Gas and wood-burning are priced the same.',
+    opts:[ {v:'None',b:'std',cost:0}, {v:'One',cost:8000,r:'One fireplace'}, {v:'Multiple',b:'up',cost:22000,r:'Multiple fireplaces'} ] },
+  { id:'smart', k:'Smart home', section:'Features & systems', type:'single',
+    q:'Smart home and automation?', sub:'Lighting, audio and video, climate, security, and shades.',
+    opts:[ {v:'The essentials',b:'std',cost:0}, {v:'Whole-home Lutron with audio and video',b:'up',cost:35000,r:'Whole-home automation'},
+           {v:'Control4 or Crestron estate system',b:'est',cost:90000,r:'Estate automation system'} ] },
+  { id:'power', k:'Power', section:'Features & systems', type:'single',
+    q:'Backup power and energy?', sub:'Every build includes a foundational solar system. This is the step beyond it, which matters out here.',
+    opts:[ {v:'Foundational solar only',b:'std',cost:0}, {v:'Whole-home solar and battery',b:'up',cost:45000},
+           {v:'Solar, battery, and standby generator',b:'est',cost:70000} ] },
+
+  /* Kitchen & finishes */
+  { id:'finish', k:'Finish level', section:'Kitchen & finishes', type:'single',
+    q:'What level of finish are you after?', sub:'This sets the overall character of your home. It’s one of several things that drive your number.',
+    opts:[ {v:'Foundation',d:'Refined Custom. The essential custom build, with clean architectural lines and quality fixtures throughout.',low:350,high:400},
+           {v:'Signature',b:'pop',d:'Signature Custom. Our core build, with custom cabinetry, designer finishes, and premium systems.',low:450,high:550},
+           {v:'Estate',d:'Architectural / Desert Modern. Walls of glass, steel, and natural stone. The home everyone talks about.',low:600,high:900} ] },
+  { id:'kitchenstyle', k:'Kitchen style', section:'Kitchen & finishes', type:'single',
+    q:'Which kitchen direction speaks to you?', sub:'This tells us your taste, not your price. Our designer refines the details with you.',
+    opts:[ {v:'Desert Modern'}, {v:'Spanish or Mediterranean'}, {v:'Warm Transitional'}, {v:'Organic Contemporary'} ] },
+  { id:'counters', k:'Countertops', section:'Kitchen & finishes', type:'single',
+    q:'Countertop direction?',
+    opts:[ {v:'Quartz throughout',b:'std',cost:0}, {v:'Quartzite',b:'up',cost:12000,r:'Quartzite counters'},
+           {v:'Marble and exotic stone',b:'est',cost:30000,r:'Marble and exotic stone counters'} ] },
+  { id:'appliances', k:'Appliances', section:'Kitchen & finishes', type:'single',
+    q:'Appliance level?',
+    opts:[ {v:'Premium (Bosch, KitchenAid)',b:'std',cost:0}, {v:'Sub-Zero and Wolf',b:'up',cost:35000,r:'Sub-Zero and Wolf appliances'},
+           {v:'Pro-grade (La Cornue, Lacanche, Miele)',b:'est',cost:70000,r:'Pro-grade appliances'} ] },
+  { id:'pantry', k:'Pantry', section:'Kitchen & finishes', type:'single',
+    q:'Butler’s pantry or scullery?',
+    opts:[ {v:'No separate pantry',b:'std',cost:0}, {v:'Butler’s pantry',b:'up',cost:15000},
+           {v:'Full scullery with secondary appliances',b:'est',cost:40000,r:'Full scullery'} ] },
+
+  /* Interior */
+  { id:'flooring', k:'Flooring', section:'Interior', type:'single',
+    q:'Primary flooring?',
+    opts:[ {v:'Luxury vinyl plank',b:'std',cost:0}, {v:'Polished concrete or terrazzo',b:'up',cost:25000,r:'Polished concrete or terrazzo floors'},
+           {v:'Large-format tile or stone throughout',b:'est',cost:45000,r:'Large-format tile or stone floors'} ] },
+  { id:'ceilings', k:'Ceilings', section:'Interior', type:'single',
+    q:'Ceiling treatment?',
+    opts:[ {v:'10-foot ceilings',b:'std',cost:0}, {v:'Coffered or beamed accents',b:'up',cost:20000,r:'Coffered or beamed ceilings'},
+           {v:'Vaulted, with reclaimed beams and custom millwork',b:'est',cost:50000,r:'Vaulted ceilings with reclaimed beams'} ] },
+  { id:'cabinets', k:'Cabinets and trim', section:'Interior', type:'single',
+    q:'Cabinets and trim?',
+    opts:[ {v:'Paint-grade with standard trim',b:'std',cost:0}, {v:'Mixed painted and stained, with accents',b:'up',cost:25000,r:'Mixed painted and stained cabinetry'},
+           {v:'Full custom millwork throughout',b:'est',cost:65000,r:'Full custom millwork'} ] },
+  { id:'ensuite', k:'Primary suite', section:'Interior', type:'multi',
+    q:'Primary suite features', sub:'Select everything that matters to you.',
+    opts:[ {v:'Freestanding soaking tub',cost:6000}, {v:'Steam shower',cost:9000}, {v:'Wet room',cost:12000},
+           {v:'Custom closet system',cost:15000}, {v:'Heated floors',cost:8000}, {v:'Dual vanities',cost:4000} ] },
+
+  /* Exterior */
+  { id:'extstyle', k:'Exterior style', section:'Exterior', type:'single',
+    q:'Exterior style direction?', sub:'Pick the closest fit. Our architects refine it with you.',
+    opts:[ {v:'Desert Modern'}, {v:'Spanish or Mediterranean'}, {v:'Contemporary Ranch'}, {v:'Organic Modern'} ] },
+  { id:'extmaterial', k:'Exterior finish', section:'Exterior', type:'single',
+    q:'Exterior finish?',
+    opts:[ {v:'16/20 float finish stucco',b:'std',cost:0}, {v:'Smooth stucco',b:'up',cost:30000,r:'Smooth stucco exterior'},
+           {v:'Stucco with stone and wood accents, or full stone',b:'est',cost:85000,r:'Stone and wood exterior accents'} ] },
+  { id:'roof', k:'Roof', section:'Exterior', type:'single',
+    q:'Roof type?',
+    opts:[ {v:'Parapet or flat low-slope',b:'std',cost:0}, {v:'Standing-seam metal',b:'up',cost:40000,r:'Standing-seam metal roof'},
+           {v:'Mixed or specialty roofline',b:'est',cost:60000,r:'Specialty roofline'} ] },
+  { id:'windows', k:'Windows', section:'Exterior', type:'single',
+    q:'Windows and glass?', sub:'The views are the whole point out here.',
+    opts:[ {v:'Standard dual-pane',b:'std',cost:0}, {v:'Upgraded large-format windows',b:'up',cost:30000,r:'Large-format windows'},
+           {v:'Floor-to-ceiling walls of glass',b:'est',cost:90000,r:'Walls of glass'} ] },
+  { id:'sliders', k:'Glass doors', section:'Exterior', type:'single',
+    q:'Sliding or pocket glass doors?',
+    opts:[ {v:'One slider',b:'std',cost:0,d:'Included.'}, {v:'Large multi-panel slider',b:'up',cost:20000,r:'Multi-panel slider'},
+           {v:'Multiple glass walls for true indoor-outdoor living',b:'est',cost:55000,r:'Multiple glass walls'} ] },
+  { id:'outdoor', k:'Outdoor living', section:'Exterior', type:'multi',
+    q:'Outdoor living', sub:'A covered patio comes with every build. Select anything you want to add.',
+    opts:[ {v:'None',b:'std',none:true}, {v:'Ramada or extended covered patio',cost:25000}, {v:'Outdoor kitchen',cost:25000},
+           {v:'Tongue-and-groove patio ceilings',cost:10000}, {v:'Misting and shade systems',cost:8000}, {v:'Outdoor fireplace',cost:14000} ] },
+  { id:'casita', k:'Casita or ADU', section:'Exterior', type:'single',
+    q:'Casita, guest house, or ADU?',
+    opts:[ {v:'None',b:'std',cost:0}, {v:'Casita, about 600 sq ft',cost:240000,r:'600 sq ft casita'},
+           {v:'Guest house, about 800 sq ft',b:'up',cost:320000,r:'800 sq ft guest house'},
+           {v:'Full ADU, about 1,200 sq ft',b:'est',cost:480000,r:'1,200 sq ft ADU'} ] },
+  { id:'detached', k:'Detached structure', section:'Exterior', type:'single',
+    q:'Detached structure?',
+    opts:[ {v:'None',b:'std',cost:0}, {v:'RV garage',b:'up',cost:85000,r:'Detached RV garage'}, {v:'Shop or barn',b:'up',cost:120000},
+           {v:'Studio or pool house',cost:95000} ] },
+  { id:'driveway', k:'Driveway', section:'Exterior', type:'single',
+    q:'Driveway and approach?', sub:'The first stretch is included. Length and finish drive the rest.',
+    opts:[ {v:'Standard',b:'std',cost:0,d:'Included.'}, {v:'Concrete driveway',b:'up',cost:25000}, {v:'Paver driveway',b:'est',cost:55000} ] },
+
+  /* Site & next steps */
+  { id:'utilities', k:'Lot needs', section:'Site & next steps', type:'multi', skip:'None of these, or not sure',
+    q:'Does your lot need any of these?', sub:'Site prep, grading, and septic are already in your number. Select anything else your land needs.',
+    opts:[ {v:'Private well',cost:50000}, {v:'Power or utility run to the lot',cost:22000,r:'Utility run to the lot'},
+           {v:'Extensive grading or retaining for slope',cost:45000,r:'Grading or retaining for slope'} ] },
+  { id:'plans', k:'Plans', section:'Site & next steps', type:'single',
+    q:'Where are you with plans?', sub:'We can take you from first sketch to move-in, or build from your finished plans.',
+    opts:[ {v:'I want your all-in-one service',b:'pref',d:'Architecture, engineering, civil, and construction, all handled by our team.'},
+           {v:'Plans are complete',b:'pref'}, {v:'Working with my own architect'}, {v:'Haven’t started yet'} ] },
+  { id:'financing', k:'Financing', section:'Site & next steps', type:'single',
+    q:'How will you finance the build?', sub:'No judgment, and we can introduce trusted lenders.',
+    opts:[ {v:'Paying cash',b:'pref'}, {v:'Construction loan approved',b:'pref'}, {v:'Construction loan in progress',b:'pref'},
+           {v:'Just starting the financing conversation',b:'pref'} ] },
+  { id:'timeline', k:'Break ground', section:'Site & next steps', type:'single',
+    q:'When would you like to break ground?', sub:'An honest answer helps us tell you whether your timeline is realistic.',
+    opts:[ {v:'Within 6 months',b:'pref'}, {v:'6 to 12 months',b:'pref'}, {v:'12+ months',b:'pref'}, {v:'Just exploring',b:'pref'} ] }
+];
+
+const TAGS = { std:['Standard','t-std'], up:['Upgrade','t-up'], est:['Estate','t-est'], pop:['Most requested','t-pop'], pref:['Preferred','t-pref'] };
+const CK = '<svg viewBox="0 0 24 24" fill="none" stroke="#1A140C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+const TOTAL = STEPS.length;
+const BY = {}; STEPS.forEach(s => { BY[s.id] = s; });
+const SECTIONS = [];
+STEPS.forEach(s => { const last = SECTIONS[SECTIONS.length - 1]; if (last && last.name === s.section) last.n++; else SECTIONS.push({ name: s.section, n: 1 }); });
+
+/* =====================================================================
+   HELPERS + STATE
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const stage = $('stage'), countEl = $('count'), dim = $('dim');
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function esc(t){ return String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+function fmt(n){ return Number(n).toLocaleString('en-US'); }
+function money(n){ return n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1000) + 'K'; }
+
+const KEY = 'dd_build_estimator_v4_4';
+const S = { view:'intro', cur:0, answers:{}, submitted:false, first:'' };
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({ cur:S.cur, answers:S.answers, submitted:S.submitted, first:S.first, t:Date.now() })); } catch (e) {} }
+function load(){
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!d || typeof d.answers !== 'object' || !d.answers || Date.now() - (d.t || 0) > 2592e6) return;
+    S.cur = d.cur | 0; S.answers = d.answers; S.submitted = !!d.submitted; S.first = typeof d.first === 'string' ? d.first : '';
+    sanitize();
+  } catch (e) {}
+}
+function sanitize(){
+  const a = {};
+  STEPS.forEach(s => {
+    const v = S.answers[s.id];
+    if (v == null) return;
+    if (s.type === 'slider') { const n = Math.round(+v / s.step) * s.step; if (n >= s.min && n <= s.max) a[s.id] = n; }
+    else if (s.type === 'multi') { if (Array.isArray(v)) a[s.id] = v.filter(i => Number.isInteger(i) && i >= 0 && i < s.opts.length); }
+    else if (Number.isInteger(v) && v >= 0 && v < s.opts.length) a[s.id] = v;
+  });
+  S.answers = a;
+  S.cur = Math.max(0, Math.min(S.cur, TOTAL - 1));
+}
+function resetAll(){ S.cur = 0; S.answers = {}; S.submitted = false; S.first = ''; try { localStorage.removeItem(KEY); } catch (e) {} }
+function optOf(id){ const s = BY[id], v = S.answers[id]; return (s && s.opts && v != null) ? s.opts[v] : null; }
+function answered(s){ const a = S.answers[s.id]; if (s.type === 'slider') return true; if (s.type === 'multi') return Array.isArray(a); return a != null; }
+function answerText(s){
+  const v = S.answers[s.id];
+  if (s.type === 'slider') return v != null ? String(v) : '';
+  if (s.type === 'multi') return Array.isArray(v) ? (v.length ? v.map(i => s.opts[i].v).join(', ') : 'None') : '';
+  return v != null ? s.opts[v].v : '';
+}
+
+/* =====================================================================
+   THE NUMBER
+   house  = sq ft x finish rate (low/high) x story factor
+   design = DESIGN_PRECON_PERCENT of the house, never below DESIGN_PRECON_MIN
+   total  = house + every add-on picked + design + permits
+   ===================================================================== */
+function compute(){
+  const sq = S.answers.sqft != null ? S.answers.sqft : BY.sqft.def;
+  const fin = optOf('finish') || BY.finish.opts[1];
+  const st = optOf('stories');
+  const mod = st && st.mod ? st.mod : 1;
+  let add = 0; const extras = [];
+  STEPS.forEach(s => {
+    if (s.type === 'slider' || s.id === 'finish' || s.id === 'stories') return;
+    const v = S.answers[s.id];
+    const pick = o => { if (o && o.cost) { add += o.cost; extras.push(o.r || o.v); } };
+    if (s.type === 'multi' && Array.isArray(v)) v.forEach(i => pick(s.opts[i]));
+    else if (s.type === 'single' && v != null) pick(s.opts[v]);
+  });
+  const houseLow = sq * fin.low * mod, houseHigh = sq * fin.high * mod;
+  const design = house => Math.max(CONFIG.DESIGN_PRECON_MIN, house * CONFIG.DESIGN_PRECON_PERCENT / 100);
+  const designLow = design(houseLow), designHigh = design(houseHigh);
+  const low = houseLow + add + designLow + CONFIG.PERMIT_AGENCY_FEES;
+  const high = houseHigh + add + designHigh + CONFIG.PERMIT_AGENCY_FEES;
+  const mid = (low + high) / 2;
+  const b = optOf('budget');
+  let fit = 'none', fitLabel = 'No budget given';
+  if (b) {
+    if (low > b.max) { fit = 'above'; fitLabel = 'Above stated budget'; }
+    else if (high < b.min) { fit = 'below'; fitLabel = 'Below stated budget'; }
+    else { fit = 'within'; fitLabel = 'Within stated budget'; }
+  }
+  return { sqft:sq, fin, mod, add, designLow, designHigh, low, high, mid, psf: mid / sq, extras, fit, fitLabel };
+}
+
+/* =====================================================================
+   NAVIGATION (in-page Back and the phone's back button both work)
+   ===================================================================== */
+let navToken = 0;
+function forward(view, step){
+  const prev = { view:S.view, step:S.cur };
+  if (step != null) S.cur = step;
+  S.view = view; navToken++; save();
+  try { history.pushState({ dd:1, view, step:S.cur, prev }, ''); } catch (e) {}
+  draw();
+}
+function backTarget(){
+  if (S.view === 'q') return S.cur > 0 ? { view:'q', step:S.cur - 1 } : { view:'intro', step:0 };
+  return { view:'q', step:TOTAL - 1 };
+}
+function goBack(){
+  const t = backTarget(), st = history.state;
+  navToken++;
+  if (st && st.dd && st.prev && st.prev.view === t.view && (t.view !== 'q' || st.prev.step === t.step)) { history.back(); return; }
+  S.view = t.view; S.cur = t.step; save();
+  try { history.replaceState({ dd:1, view:S.view, step:S.cur, prev:null }, ''); } catch (e) {}
+  draw();
+}
+window.addEventListener('popstate', e => {
+  navToken++;
+  const st = e.state;
+  if (!st || !st.dd) { S.view = 'intro'; draw(); return; }
+  S.cur = Math.max(0, Math.min(st.step | 0, TOTAL - 1));
+  S.view = st.view;
+  if (S.view === 'gate' && S.submitted) { S.view = 'q'; S.cur = TOTAL - 1; }
+  if (S.view === 'result' && !S.submitted) S.view = 'gate';
+  save(); draw();
+});
+function advance(){
+  if (S.cur < TOTAL - 1) forward('q', S.cur + 1);
+  else forward(S.submitted ? 'result' : 'gate');
+}
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+function buildDim(){
+  let h = '<div class="dim-line"></div><div class="dim-fill" id="dimFill"></div>', acc = 0;
+  SECTIONS.forEach(sec => { h += '<i class="dim-tick" style="left:' + (acc / TOTAL * 100) + '%" data-at="' + acc + '"></i>'; acc += sec.n; });
+  h += '<i class="dim-tick" style="left:100%" data-at="' + TOTAL + '"></i>';
+  dim.innerHTML = h;
+}
+function setProgress(label, done){
+  countEl.textContent = label;
+  dim.hidden = (S.view === 'intro');
+  const f = $('dimFill'); if (f) f.style.width = (done / TOTAL * 100) + '%';
+  dim.querySelectorAll('.dim-tick').forEach(t => t.classList.toggle('done', +t.dataset.at <= done));
+}
+let drawn = false;
+function draw(){
+  if (S.view === 'q') renderStep();
+  else if (S.view === 'gate') renderGate();
+  else if (S.view === 'result') renderResult();
+  else renderIntro();
+  if (drawn) { try { $('estimator').scrollIntoView({ block:'start' }); } catch (e) {} }
+  drawn = true;
+  try { stage.focus({ preventScroll:true }); } catch (e) {}
+}
+
+function renderIntro(){
+  setProgress('', 0);
+  const started = Object.keys(S.answers).length > 0;
+  let action;
+  if (S.submitted) action = '<div class="resume"><button type="button" class="btn btn--primary" id="again">See my estimate again</button><button type="button" class="link" id="over">Start over</button></div>';
+  else if (started) action = '<div class="resume"><button type="button" class="btn btn--primary" id="resume">Pick up at step ' + (S.cur + 1) + '</button><button type="button" class="link" id="over">Start over</button></div>';
+  else action = '<button type="button" class="btn btn--primary wide" id="start">Start my estimate</button>';
+  stage.innerHTML =
+    '<section class="intro">' +
+      '<h1 class="q">What will your custom home in the desert really cost?</h1>' +
+      '<p class="lede">Thirty-five quick questions about your land, your home, and your finishes. Four minutes later, you’ll have an all-in planning range for your build, priced the way we price our own homes. No teaser numbers.</p>' +
+      '<ul class="gets">' +
+        '<li><div><b>Your all-in estimate</b><span>Design, engineering, permits, and site work included, not just the house.</span></div></li>' +
+        '<li><div><b>Our free Planning Guide</b><span>The 5 cost drivers, the 7 mistakes that blow custom home budgets, and the real 18 to 27 month timeline.</span></div></li>' +
+        '<li><div><b>A phone consultation</b><span>We’ll call to walk you through your number and answer your questions. No obligation.</span></div></li>' +
+      '</ul>' + action +
+      '<p class="fine">Built for homeowners planning a $1M+ custom home in the High Desert and the Coachella Valley.</p>' +
+    '</section>';
+  const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  on('start', () => { track('ViewContent', { content_name:'Build Cost Estimator' }); forward('q', 0); });
+  on('resume', () => forward('q', S.cur));
+  on('again', () => forward('result'));
+  on('over', () => { resetAll(); track('ViewContent', { content_name:'Build Cost Estimator' }); forward('q', 0); });
+}
+
+function renderStep(){
+  const s = STEPS[S.cur];
+  setProgress('Step ' + (S.cur + 1) + ' of ' + TOTAL, S.cur);
+  let h = '<div class="sec">' + s.section + '</div><h1 class="q" id="qh">' + s.q + '</h1>';
+  if (s.sub) h += '<p class="sub">' + s.sub + '</p>';
+  if (s.type === 'slider') {
+    const v = S.answers[s.id] != null ? S.answers[s.id] : s.def;
+    S.answers[s.id] = v; save();
+    h += '<div class="slide"><div class="sval"><span id="sv">' + fmt(v) + '</span><small>sq ft</small></div>' +
+         '<div class="srow"><button type="button" class="nudge" id="minus" aria-label="100 square feet less">&minus;</button>' +
+         '<input type="range" id="sl" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '" value="' + v + '" aria-labelledby="qh" aria-valuetext="' + fmt(v) + ' square feet">' +
+         '<button type="button" class="nudge" id="plus" aria-label="100 square feet more">+</button></div>' +
+         '<div class="ticks"><span>' + fmt(s.min) + '</span><span>' + fmt(s.max) + '+</span></div></div>';
+  } else {
+    h += '<div class="opts' + (s.type === 'multi' ? ' multi' : '') + '" role="group" aria-labelledby="qh">';
+    s.opts.forEach((o, i) => {
+      const a = S.answers[s.id];
+      const on = s.type === 'multi' ? (Array.isArray(a) && a.includes(i)) : a === i;
+      const t = o.b ? TAGS[o.b] : null;
+      h += '<button type="button" class="opt" data-i="' + i + '" aria-pressed="' + on + '"><span class="mark">' + CK + '</span><span class="o-body">' +
+           '<span class="o-name">' + o.v + (t ? '<span class="tag ' + t[1] + '">' + t[0] + '</span>' : '') + '</span>' +
+           (o.d ? '<span class="o-desc">' + o.d + '</span>' : '') + '</span></button>';
+    });
+    h += '</div>';
+  }
+  const last = S.cur === TOTAL - 1;
+  h += '<div class="nav"><button type="button" class="link" id="back">Back</button>' +
+       '<button type="button" class="btn btn--primary" id="next"' + (answered(s) ? '' : ' disabled') + '>' + (last ? (S.submitted ? 'See my estimate' : 'Get my estimate') : 'Continue') + '</button></div>';
+  if (s.type === 'multi' && !s.opts.some(o => o.none)) h += '<button type="button" class="link skip" id="skip">' + (s.skip || 'None of these') + '</button>';
+  stage.innerHTML = h;
+  bindStep(s);
+}
+
+function bindStep(s){
+  if (s.type === 'slider') {
+    const sl = $('sl'), sv = $('sv');
+    const paint = () => sl.style.setProperty('--p', ((sl.value - s.min) / (s.max - s.min) * 100) + '%');
+    const setV = n => {
+      n = Math.max(s.min, Math.min(s.max, n));
+      sl.value = n; S.answers[s.id] = n; sv.textContent = fmt(n);
+      sl.setAttribute('aria-valuetext', fmt(n) + ' square feet'); paint(); save();
+    };
+    paint();
+    sl.addEventListener('input', () => setV(parseInt(sl.value, 10)));
+    $('minus').addEventListener('click', () => setV(+sl.value - s.step));
+    $('plus').addEventListener('click', () => setV(+sl.value + s.step));
+  } else {
+    stage.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', () => {
+      const i = +btn.dataset.i;
+      if (s.type === 'multi') {
+        const none = !!s.opts[i].none;
+        let a = Array.isArray(S.answers[s.id]) ? S.answers[s.id].slice() : [];
+        if (none) a = [i];
+        else {
+          a = a.filter(x => !s.opts[x].none);
+          a = a.includes(i) ? a.filter(x => x !== i) : a.concat(i);
+        }
+        S.answers[s.id] = a; save();
+        stage.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', String(a.includes(+o.dataset.i))));
+        $('next').disabled = false;
+        const tok = ++navToken;
+        if (none) setTimeout(() => { if (tok === navToken && S.view === 'q' && STEPS[S.cur] === s) advance(); }, REDUCED ? 80 : 260);
+      } else {
+        S.answers[s.id] = i; save();
+        stage.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', String(o === btn)));
+        $('next').disabled = false;
+        const tok = ++navToken;
+        setTimeout(() => { if (tok === navToken && S.view === 'q' && STEPS[S.cur] === s) advance(); }, REDUCED ? 80 : 260);
+      }
+    }));
+  }
+  $('back').addEventListener('click', goBack);
+  $('next').addEventListener('click', () => { if (answered(s)) advance(); });
+  const sk = $('skip');
+  if (sk) sk.addEventListener('click', () => { S.answers[s.id] = []; save(); advance(); });
+}
+
+function renderGate(){
+  setProgress('Last step', TOTAL);
+  stage.innerHTML =
+    '<h1 class="q" id="qh">Your estimate is ready.</h1>' +
+    '<p class="sub">Add your name, email, and phone to see it. We’ll also email you our free Planning Guide and call to set up your phone consultation.</p>' +
+    '<form class="form" id="lf" novalidate>' +
+      '<div class="field"><label for="f_first">First name</label><input id="f_first" name="first_name" autocomplete="given-name" aria-describedby="e_first"><span class="err" id="e_first"></span></div>' +
+      '<div class="field"><label for="f_last">Last name</label><input id="f_last" name="last_name" autocomplete="family-name"></div>' +
+      '<div class="field full"><label for="f_email">Email</label><input id="f_email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e_email"><span class="err" id="e_email"></span></div>' +
+      '<div class="field full"><label for="f_phone">Mobile phone</label><input id="f_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e_phone"><span class="err" id="e_phone"></span></div>' +
+      '<p class="consent">By tapping Show my estimate, you agree that Distinct Designs Construction may call, text, and email you about your project. Message and data rates may apply. Reply STOP to opt out. We never sell or share your information.</p>' +
+      '<button type="submit" class="btn btn--primary wide" id="go">Show my estimate</button>' +
+    '</form>' +
+    '<div class="back-row"><button type="button" class="link" id="back">Back to my answers</button></div>';
+  $('back').addEventListener('click', goBack);
+  $('lf').addEventListener('submit', submitGate);
+}
+
+function submitGate(e){
+  e.preventDefault();
+  const val = id => $(id).value.trim();
+  const first = val('f_first'), last = val('f_last'), email = val('f_email'), phone = val('f_phone');
+  const checks = [
+    ['f_first', 'e_first', !!first, 'Enter your first name.'],
+    ['f_email', 'e_email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), 'Enter a valid email so we can send your Planning Guide.'],
+    ['f_phone', 'e_phone', phone.replace(/\D/g, '').length >= 10, 'Enter a 10-digit phone number so we can call you.']
+  ];
+  let firstBad = null;
+  checks.forEach(([inp, err, ok, msg]) => {
+    $(inp).setAttribute('aria-invalid', ok ? 'false' : 'true');
+    $(err).textContent = ok ? '' : msg;
+    if (!ok && !firstBad) firstBad = inp;
+  });
+  if (firstBad) { $(firstBad).focus(); return; }
+  const c = compute();
+  sendLead(buildLead({ first, last, email, phone }, c));
+  track('Lead', { content_name:'Build Cost Estimator' });
+  S.submitted = true; S.first = first;
+  forward('result');
+}
+
+function renderResult(){
+  setProgress('Your estimate', TOTAL);
+  const c = compute();
+  const story = optOf('stories');
+  const main = [fmt(c.sqft) + ' sq ft', story ? story.v.toLowerCase() : '', c.fin.v + ' finish level'].filter(Boolean).join(', ');
+  let h =
+    '<h1 class="hello" id="qh">' + (S.first ? esc(S.first) + ', here’s your number.' : 'Here’s your number.') + '</h1>' +
+    '<div class="span" role="group" aria-label="Estimated investment to build: ' + money(c.low) + ' to ' + money(c.high) + '">' +
+      '<div class="span-cap">Estimated investment to build</div>' +
+      '<div class="span-figs" aria-hidden="true"><span class="fig" id="figLo">' + money(c.low) + '</span><span class="fig" id="figHi">' + money(c.high) + '</span></div>' +
+      '<div class="span-line"></div>' +
+    '</div>' +
+    '<p class="psf">About <b>$' + fmt(Math.round(c.psf)) + '</b> per square foot of living space, all-in with your selections.</p>';
+  if (c.fit === 'above') h += '<p class="fit above">Your selections land above the budget range you chose. That’s common, and it’s exactly what the phone consultation is for: we’ll show you which choices move your number the most, so you decide what matters.</p>';
+  else if (c.fit === 'within') h += '<p class="fit">That lands inside the budget range you chose.</p>';
+  else if (c.fit === 'below') h += '<p class="fit">That lands below the budget range you chose, which leaves room for the finishes you care about most.</p>';
+  h +=
+    '<div class="recap"><p><strong>' + esc(main) + '</strong></p>' +
+      (c.extras.length ? '<p>Plus ' + esc(c.extras.join(', ')) + '.</p>' : '') +
+      '<p>Already in your number: design and pre-construction, engineering, permits, site prep, grading, septic, and foundational solar.</p></div>' +
+    '<p class="note">This is a planning range, not a bid. Your fixed price is set during pre-construction, once your plans, soils report, and selections are in hand. We build on fixed-price contracts only. No cost-plus.</p>' +
+    '<h2 class="h2">What happens next</h2>' +
+    '<ol class="steps">' +
+      '<li><div><b>We call you.</b><span>We talk through your land and your plans and give you a first-look price.</span></div></li>' +
+      '<li><div><b>We walk your land.</b><span>If the number works for you, we meet you on site.</span></div></li>' +
+      '<li><div><b>We design it and set your price.</b><span>Our architects and engineers design your home during pre-construction. You get one overall price to build, with separate allowances for the materials you select.</span></div></li>' +
+      '<li><div><b>We build it.</b><span>Nick Aguilar leads your project alongside a dedicated project manager. Nothing obligates you to build until you sign the fixed-price construction contract.</span></div></li>' +
+    '</ol>';
+  if (CONFIG.SHOW_WARRANTY_OFFER) h += '<div class="offer"><b>For our next five build contracts: a five-year workmanship warranty, in writing.</b><span>Our standard is one year.</span></div>';
+  h +=
+    '<div class="call"><p>Want to talk sooner?</p><a class="btn btn--primary wide" href="tel:' + CONFIG.PHONE_TEL + '">Call ' + CONFIG.PHONE_DISPLAY + '</a></div>' +
+    '<p class="sign">Nick Aguilar, Distinct Designs Construction</p>' +
+    '<div class="after"><button type="button" class="link" id="adjust">Adjust my answers</button></div>';
+  stage.innerHTML = h;
+  $('adjust').addEventListener('click', goBack);
+  animateFigs(c);
+}
+
+function animateFigs(c){
+  if (REDUCED) return;
+  const lo = $('figLo'), hi = $('figHi'), t0 = performance.now(), dur = 900;
+  const fromLo = c.low * 0.82, fromHi = c.high * 0.82, ease = t => 1 - Math.pow(1 - t, 3);
+  (function tick(now){
+    const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = ease(p);
+    lo.textContent = money(fromLo + (c.low - fromLo) * e);
+    hi.textContent = money(fromHi + (c.high - fromHi) * e);
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+
+/* =====================================================================
+   LEAD DELIVERY TO GOHIGHLEVEL
+   Sent form-encoded so the browser never blocks it.
+   ===================================================================== */
+function buildLead(ct, c){
+  const L = {
+    first_name: ct.first, last_name: ct.last, email: ct.email, phone: ct.phone,
+    lead_source: 'Build Cost Estimator',
+    estimate_range: money(c.low) + ' to ' + money(c.high),
+    estimate_low: Math.round(c.low), estimate_high: Math.round(c.high),
+    estimate_per_sqft: Math.round(c.psf),
+    budget_fit: c.fitLabel,
+    page_url: location.href.split('?')[0],
+    submitted_at: new Date().toISOString()
+  };
+  STEPS.forEach(s => { L[s.id] = answerText(s); });
+  L.summary = STEPS.map(s => s.k + ': ' + (answerText(s) || 'Not answered')).join('\n') +
+              '\nEstimate: ' + L.estimate_range + ' (' + c.fitLabel + ')';
+  Object.keys(UTM).forEach(k => { L[k] = UTM[k]; });
+  return L;
+}
+function sendLead(lead){
+  const url = CONFIG.GHL_WEBHOOK_URL;
+  if (!url || /^PASTE/.test(url)) { console.warn('Estimator: GHL webhook URL is not set, so this lead was not sent anywhere.', lead); return; }
+  const body = new URLSearchParams();
+  Object.keys(lead).forEach(k => body.append(k, lead[k] == null ? '' : String(lead[k])));
+  let sent = false;
+  try { fetch(url, { method:'POST', mode:'no-cors', keepalive:true, body }); sent = true; } catch (e) {}
+  if (!sent && navigator.sendBeacon) { try { navigator.sendBeacon(url, body); } catch (e) {} }
+}
+
+/* ---------- start ---------- */
+buildDim();
+load();
+try { history.replaceState({ dd:1, view:'intro', step:S.cur, prev:null }, ''); } catch (e) {}
+S.view = 'intro';
+draw();
+</script>
+</body>
+</html>
