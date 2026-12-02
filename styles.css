@@ -1807,35 +1807,8 @@ a.city-link {
 img[src$="process-break-patio.webp"] { object-position: 50% 30%; }
 
 /* -----------------------------------------------------------------
-   Build cost estimator bar: a slim link at the top of the sticky
-   header, so it stays visible on every page. It sits above the
-   existing CTAs (nav buttons, hero, bottom sticky bar) and does not
-   compete with them. --nav-h grows by its height so the hero and
-   anchor offsets stay correct.
+   Build cost estimator in the bottom sticky bar. "Get my estimate"
+   takes the slot the Call button had; the phone stays in the header
+   on every screen size.
    ----------------------------------------------------------------- */
-:root:has(.estimate-bar) { --nav-h: calc(71px + 36px); }
-.estimate-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6em;
-  height: 36px;
-  padding: 0 var(--space-sm);
-  background: var(--color-charcoal);
-  color: var(--color-clay);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  transition: color var(--dur-fast) var(--ease-editorial);
-}
-.estimate-bar:hover, .estimate-bar:focus-visible { color: var(--color-text-on-dark); }
-.estimate-bar:focus-visible { outline: 2px solid var(--color-clay); outline-offset: -4px; }
-.estimate-bar__arrow { transition: transform var(--dur-fast) var(--ease-editorial); }
-.estimate-bar:hover .estimate-bar__arrow { transform: translateX(3px); }
-.estimate-bar__short { display: none; }
-@media (max-width: 720px) {
-  .estimate-bar__long { display: none; }
-  .estimate-bar__short { display: inline; }
-}
+.sticky-cta .btn--sticky-call { white-space: nowrap; }
