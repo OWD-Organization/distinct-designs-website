@@ -1807,118 +1807,35 @@ a.city-link {
 img[src$="process-break-patio.webp"] { object-position: 50% 30%; }
 
 /* -----------------------------------------------------------------
-   Build cost estimator promo (home #estimate) and the compact
-   "Not ready to talk yet?" block on the services pages. Both link to
-   /build-cost-estimator/, which replaced the embedded guide form.
+   Build cost estimator bar: a slim link at the top of the sticky
+   header, so it stays visible on every page. It sits above the
+   existing CTAs (nav buttons, hero, bottom sticky bar) and does not
+   compete with them. --nav-h grows by its height so the hero and
+   anchor offsets stay correct.
    ----------------------------------------------------------------- */
-.estimate-promo {
-  display: grid;
-  gap: var(--space-lg);
+:root:has(.estimate-bar) { --nav-h: calc(71px + 36px); }
+.estimate-bar {
+  display: flex;
   align-items: center;
-}
-.estimate-promo__copy { min-width: 0; }
-.estimate-promo__copy h2 { margin-bottom: var(--space-sm); }
-.estimate-promo__copy .page-intro { margin-bottom: var(--space-md); }
-.estimate-promo__gets { border-top: 1px solid rgba(15, 23, 42, 0.18); margin-bottom: var(--space-md); }
-.estimate-promo__gets li {
-  position: relative;
-  padding: var(--space-xs) 0 var(--space-xs) 1.6rem;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.18);
-}
-.estimate-promo__gets li::before {
-  content: "";
-  position: absolute;
-  left: 0.15rem;
-  top: 1.2rem;
-  width: 0.45rem;
-  height: 0.45rem;
-  background: var(--color-clay-dark);
-  transform: rotate(45deg);
-}
-.estimate-promo__gets strong { display: block; font-weight: 600; color: var(--color-text); }
-.estimate-promo__gets span { display: block; font-size: var(--fs-small); color: var(--color-text-muted); }
-.estimate-promo__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
-.estimate-promo__actions .btn { padding: 1rem 1.75rem; }
-.estimate-promo__call { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.estimate-promo__micro { margin-top: var(--space-xs); font-size: var(--fs-small); color: var(--color-text-muted); }
-
-.estimate-card {
-  position: relative;
-  background: var(--color-bg);
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  border-radius: 10px;
-  padding: var(--space-md);
-  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
-}
-.estimate-card__tag {
-  position: absolute;
-  top: -0.8rem;
-  left: var(--space-md);
+  justify-content: center;
+  gap: 0.6em;
+  height: 36px;
+  padding: 0 var(--space-sm);
   background: var(--color-charcoal);
   color: var(--color-clay);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: color var(--dur-fast) var(--ease-editorial);
 }
-.estimate-card__cap { font-size: var(--fs-small); color: var(--color-text-muted); margin-bottom: var(--space-2xs); }
-.estimate-card__figs {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--space-sm);
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.4rem, 5vw, 3.4rem);
-  line-height: 1;
-  color: var(--color-text);
-  font-variant-numeric: lining-nums tabular-nums;
+.estimate-bar:hover, .estimate-bar:focus-visible { color: var(--color-text-on-dark); }
+.estimate-bar:focus-visible { outline: 2px solid var(--color-clay); outline-offset: -4px; }
+.estimate-bar__arrow { transition: transform var(--dur-fast) var(--ease-editorial); }
+.estimate-bar:hover .estimate-bar__arrow { transform: translateX(3px); }
+.estimate-bar__short { display: none; }
+@media (max-width: 720px) {
+  .estimate-bar__long { display: none; }
+  .estimate-bar__short { display: inline; }
 }
-/* Drawn like a dimension line on a plan: a rule with slash ticks at each end. */
-.estimate-card__span { position: relative; height: 1px; background: var(--color-clay-dark); margin: var(--space-sm) 0; }
-.estimate-card__span::before,
-.estimate-card__span::after {
-  content: "";
-  position: absolute;
-  top: -8px;
-  width: 1px;
-  height: 17px;
-  background: var(--color-clay-dark);
-  transform: rotate(45deg);
-}
-.estimate-card__span::before { left: 0; }
-.estimate-card__span::after { right: 0; }
-.estimate-card__meta { color: var(--color-text-muted); margin-bottom: var(--space-3xs); }
-.estimate-card__meta strong { color: var(--color-text); }
-.estimate-card__rows { margin: var(--space-sm) 0 0; border-top: 1px solid var(--color-hairline); }
-.estimate-card__rows div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--color-hairline);
-  font-size: var(--fs-small);
-}
-.estimate-card__rows dt { color: var(--color-text-muted); }
-.estimate-card__rows dd { margin: 0; font-weight: 600; color: var(--color-clay-text); }
-.estimate-card__foot { margin-top: var(--space-sm); font-size: 0.8rem; color: var(--color-text-muted); }
-
-@media (min-width: 960px) {
-  .estimate-promo { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--space-xl); }
-}
-
-.estimate-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-md);
-  margin-top: var(--space-md);
-  padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--color-hairline-on-dark);
-  border-radius: var(--radius);
-}
-.estimate-cta h3 { color: var(--color-text-on-dark); margin-bottom: var(--space-3xs); }
-.lead-section__content .estimate-cta p { margin: 0; font-size: var(--fs-small); }
