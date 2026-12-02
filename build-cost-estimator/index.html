@@ -468,14 +468,16 @@ function esc(t){ return String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'
 function fmt(n){ return Number(n).toLocaleString('en-US'); }
 function money(n){ return n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1000) + 'K'; }
 
-const KEY = 'dd_build_estimator_v4_4';
-const S = { view:'intro', cur:0, answers:{}, submitted:false, first:'' };
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({ cur:S.cur, answers:S.answers, submitted:S.submitted, first:S.first, t:Date.now() })); } catch (e) {} }
+const KEY = 'dd_build_estimator_v4_5';
+const S = { view:'intro', cur:0, answers:{}, contact:null, done:false };
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({ cur:S.cur, answers:S.answers, contact:S.contact, done:S.done, t:Date.now() })); } catch (e) {} }
 function load(){
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!d || typeof d.answers !== 'object' || !d.answers || Date.now() - (d.t || 0) > 2592e6) return;
-    S.cur = d.cur | 0; S.answers = d.answers; S.submitted = !!d.submitted; S.first = typeof d.first === 'string' ? d.first : '';
+    S.cur = d.cur | 0; S.answers = d.answers; S.done = !!d.done;
+    const ct = d.contact;
+    S.contact = (ct && typeof ct.first === 'string' && typeof ct.email === 'string' && typeof ct.phone === 'string') ? { first:ct.first, last:String(ct.last || ''), email:ct.email, phone:ct.phone } : null;
     sanitize();
   } catch (e) {}
 }
@@ -491,7 +493,7 @@ function sanitize(){
   S.answers = a;
   S.cur = Math.max(0, Math.min(S.cur, TOTAL - 1));
 }
-function resetAll(){ S.cur = 0; S.answers = {}; S.submitted = false; S.first = ''; try { localStorage.removeItem(KEY); } catch (e) {} }
+function resetAll(){ S.cur = 0; S.answers = {}; S.done = false; save(); }
 function optOf(id){ const s = BY[id], v = S.answers[id]; return (s && s.opts && v != null) ? s.opts[v] : null; }
 function answered(s){ const a = S.answers[s.id]; if (s.type === 'slider') return true; if (s.type === 'multi') return Array.isArray(a); return a != null; }
 function answerText(s){
@@ -549,6 +551,7 @@ function forward(view, step){
 }
 function backTarget(){
   if (S.view === 'q') return S.cur > 0 ? { view:'q', step:S.cur - 1 } : { view:'intro', step:0 };
+  if (S.view === 'gate') return { view:'intro', step:0 };
   return { view:'q', step:TOTAL - 1 };
 }
 function goBack(){
@@ -565,13 +568,13 @@ window.addEventListener('popstate', e => {
   if (!st || !st.dd) { S.view = 'intro'; draw(); return; }
   S.cur = Math.max(0, Math.min(st.step | 0, TOTAL - 1));
   S.view = st.view;
-  if (S.view === 'gate' && S.submitted) { S.view = 'q'; S.cur = TOTAL - 1; }
-  if (S.view === 'result' && !S.submitted) S.view = 'gate';
+  if (S.view === 'gate' && S.contact) { S.view = 'q'; S.cur = 0; }
+  if ((S.view === 'q' || S.view === 'result') && !S.contact) S.view = 'gate';
   save(); draw();
 });
 function advance(){
   if (S.cur < TOTAL - 1) forward('q', S.cur + 1);
-  else forward(S.submitted ? 'result' : 'gate');
+  else forward('result');
 }
 
 /* =====================================================================
@@ -604,8 +607,9 @@ function renderIntro(){
   setProgress('', 0);
   const started = Object.keys(S.answers).length > 0;
   let action;
-  if (S.submitted) action = '<div class="resume"><button type="button" class="btn btn--primary" id="again">See my estimate again</button><button type="button" class="link" id="over">Start over</button></div>';
+  if (S.done) action = '<div class="resume"><button type="button" class="btn btn--primary" id="again">See my estimate again</button><button type="button" class="link" id="over">Start over</button></div>';
   else if (started) action = '<div class="resume"><button type="button" class="btn btn--primary" id="resume">Pick up at step ' + (S.cur + 1) + '</button><button type="button" class="link" id="over">Start over</button></div>';
+  else if (S.contact) action = '<button type="button" class="btn btn--primary wide" id="resume">Start the questions</button>';
   else action = '<button type="button" class="btn btn--primary wide" id="start">Start my estimate</button>';
   stage.innerHTML =
     '<section class="intro">' +
@@ -619,10 +623,10 @@ function renderIntro(){
       '<p class="fine">Built for homeowners planning a $1M+ custom home in the High Desert and the Coachella Valley.</p>' +
     '</section>';
   const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
-  on('start', () => { track('ViewContent', { content_name:'Build Cost Estimator' }); forward('q', 0); });
-  on('resume', () => forward('q', S.cur));
+  on('start', () => { track('ViewContent', { content_name:'Build Cost Estimator' }); forward('gate'); });
+  on('resume', () => forward(S.contact ? 'q' : 'gate', S.cur));
   on('again', () => forward('result'));
-  on('over', () => { resetAll(); track('ViewContent', { content_name:'Build Cost Estimator' }); forward('q', 0); });
+  on('over', () => { resetAll(); track('ViewContent', { content_name:'Build Cost Estimator' }); forward(S.contact ? 'q' : 'gate', 0); });
 }
 
 function renderStep(){
@@ -652,7 +656,7 @@ function renderStep(){
   }
   const last = S.cur === TOTAL - 1;
   h += '<div class="nav"><button type="button" class="link" id="back">Back</button>' +
-       '<button type="button" class="btn btn--primary" id="next"' + (answered(s) ? '' : ' disabled') + '>' + (last ? (S.submitted ? 'See my estimate' : 'Get my estimate') : 'Continue') + '</button></div>';
+       '<button type="button" class="btn btn--primary" id="next"' + (answered(s) ? '' : ' disabled') + '>' + (last ? 'See my estimate' : 'Continue') + '</button></div>';
   if (s.type === 'multi' && !s.opts.some(o => o.none)) h += '<button type="button" class="link skip" id="skip">' + (s.skip || 'None of these') + '</button>';
   stage.innerHTML = h;
   bindStep(s);
@@ -703,19 +707,19 @@ function bindStep(s){
 }
 
 function renderGate(){
-  setProgress('Last step', TOTAL);
+  setProgress('Before we start', 0);
   stage.innerHTML =
-    '<h1 class="q" id="qh">Your estimate is ready.</h1>' +
-    '<p class="sub">Add your name, email, and phone to see it. We’ll also email you our free Planning Guide and call to set up your phone consultation.</p>' +
+    '<h1 class="q" id="qh">First, where should we send your estimate?</h1>' +
+    '<p class="sub">Add your name, email, and phone. We’ll email you our free Planning Guide and call to walk you through your number.</p>' +
     '<form class="form" id="lf" novalidate>' +
       '<div class="field"><label for="f_first">First name</label><input id="f_first" name="first_name" autocomplete="given-name" aria-describedby="e_first"><span class="err" id="e_first"></span></div>' +
       '<div class="field"><label for="f_last">Last name</label><input id="f_last" name="last_name" autocomplete="family-name"></div>' +
       '<div class="field full"><label for="f_email">Email</label><input id="f_email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e_email"><span class="err" id="e_email"></span></div>' +
       '<div class="field full"><label for="f_phone">Mobile phone</label><input id="f_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e_phone"><span class="err" id="e_phone"></span></div>' +
-      '<p class="consent">By tapping Show my estimate, you agree that Distinct Designs Construction may call, text, and email you about your project. Message and data rates may apply. Reply STOP to opt out. We never sell or share your information.</p>' +
-      '<button type="submit" class="btn btn--primary wide" id="go">Show my estimate</button>' +
+      '<p class="consent">By tapping Continue to the questions, you agree that Distinct Designs Construction may call, text, and email you about your project. Message and data rates may apply. Reply STOP to opt out. We never sell or share your information.</p>' +
+      '<button type="submit" class="btn btn--primary wide" id="go">Continue to the questions</button>' +
     '</form>' +
-    '<div class="back-row"><button type="button" class="link" id="back">Back to my answers</button></div>';
+    '<div class="back-row"><button type="button" class="link" id="back">Back</button></div>';
   $('back').addEventListener('click', goBack);
   $('lf').addEventListener('submit', submitGate);
 }
@@ -736,20 +740,20 @@ function submitGate(e){
     if (!ok && !firstBad) firstBad = inp;
   });
   if (firstBad) { $(firstBad).focus(); return; }
-  const c = compute();
-  sendLead(buildLead({ first, last, email, phone }, c));
+  S.contact = { first, last, email, phone };
+  sendLead(contactLead(S.contact));
   track('Lead', { content_name:'Build Cost Estimator' });
-  S.submitted = true; S.first = first;
-  forward('result');
+  forward('q', 0);
 }
 
 function renderResult(){
   setProgress('Your estimate', TOTAL);
   const c = compute();
+  if (!S.done && S.contact) { sendLead(buildLead(S.contact, c)); S.done = true; save(); }
   const story = optOf('stories');
   const main = [fmt(c.sqft) + ' sq ft', story ? story.v.toLowerCase() : '', c.fin.v + ' finish level'].filter(Boolean).join(', ');
   let h =
-    '<h1 class="hello" id="qh">' + (S.first ? esc(S.first) + ', here’s your number.' : 'Here’s your number.') + '</h1>' +
+    '<h1 class="hello" id="qh">' + (S.contact && S.contact.first ? esc(S.contact.first) + ', here’s your number.' : 'Here’s your number.') + '</h1>' +
     '<div class="span" role="group" aria-label="Estimated investment to build: ' + money(c.low) + ' to ' + money(c.high) + '">' +
       '<div class="span-cap">Estimated investment to build</div>' +
       '<div class="span-figs" aria-hidden="true"><span class="fig" id="figLo">' + money(c.low) + '</span><span class="fig" id="figHi">' + money(c.high) + '</span></div>' +
@@ -795,12 +799,26 @@ function animateFigs(c){
 
 /* =====================================================================
    LEAD DELIVERY TO GOHIGHLEVEL
+   Two sends to the same webhook, told apart by "stage":
+     started   = contact details, sent from the form before the questions
+     completed = contact details + every answer + the estimate, sent once
+                 when the result shows ("summary" has it all in one block)
    Sent form-encoded so the browser never blocks it.
    ===================================================================== */
+function contactLead(ct){
+  const L = {
+    first_name: ct.first, last_name: ct.last, email: ct.email, phone: ct.phone,
+    lead_source: 'Build Cost Estimator', stage: 'started',
+    page_url: location.href.split('?')[0],
+    submitted_at: new Date().toISOString()
+  };
+  Object.keys(UTM).forEach(k => { L[k] = UTM[k]; });
+  return L;
+}
 function buildLead(ct, c){
   const L = {
     first_name: ct.first, last_name: ct.last, email: ct.email, phone: ct.phone,
-    lead_source: 'Build Cost Estimator',
+    lead_source: 'Build Cost Estimator', stage: 'completed',
     estimate_range: money(c.low) + ' to ' + money(c.high),
     estimate_low: Math.round(c.low), estimate_high: Math.round(c.high),
     estimate_per_sqft: Math.round(c.psf),
