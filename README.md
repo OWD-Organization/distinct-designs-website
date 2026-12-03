@@ -8,6 +8,12 @@ The site is **indexable** (launch, October 2026). `robots.txt` allows all crawle
 
 The client's live ad landing pages are not in this repository. They stay in [OWD-Organization/distinct-designs-lp](https://github.com/OWD-Organization/distinct-designs-lp).
 
+## Cost calculator (Dec 2026)
+
+- `/cost-calculator/` is the client's `DD-Build-Cost-Estimator-v4.7.html`, used as-is. The only edit is the site's standard Meta Pixel (`2036241113908440`) pasted into its `<head>`; the calculator sends ViewContent and Lead through it. Do not rebuild it or touch its SETTINGS block: the GHL webhook in it feeds the "Calculator Leads" workflow.
+- It replaces the Planning Guide as the site's only lead magnet. Every guide button, link, form and footer item now points to `/cost-calculator/`.
+- `/planning-guide/` stays up but hidden (no links, no redirect, `noindex`, out of the sitemap): the guide follow-up emails still link to it.
+
 ## v3 launch candidate, branch `v3-launch-candidate`
 
 v2 plus Nick's 8 email edits, plus the webhook contact form and `/thank-you/` from `main`. This branch matches the Oct 17 2026 Vercel preview `distinct-designs-website-m5m5v4twe` file for file.

@@ -145,7 +145,7 @@
   ],
   "headers": [
     {
-      "source": "/(thank-you|guide-thank-you)(/.*)?",
+      "source": "/(thank-you|guide-thank-you|planning-guide)(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
