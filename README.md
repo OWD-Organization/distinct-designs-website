@@ -52,6 +52,6 @@ Preview only. Not merged, no domain pointed. Built from "Distinct Designs Websit
 
 ## Tracking and launch redirects (Nov 2026)
 
-- Every HTML page loads GA4 `G-ZN3C7W7TY1`, Google tag `GT-PLHFGS6K`, and Meta Pixel `2036241113908440` in the `<head>` (pixel `<noscript>` right after `<body>`). Add the same block to any new page.
+- Every HTML page loads GA4 `G-3X87Z4LFJS` from its own gtag.js snippet in the `<head>` (`gtag('config', 'G-3X87Z4LFJS')`). Pages that already had GA4 `G-ZN3C7W7TY1` and Google tag `GT-PLHFGS6K` still load that block too. Meta Pixel `2036241113908440` stays in the `<head>` (pixel `<noscript>` right after `<body>`). Add the same blocks to any new page. `/services/` had neither the earlier Google tag nor the pixel; `/cost-calculator/` had the pixel only. Both now load `G-3X87Z4LFJS`.
 - `vercel.json` 301s the old WordPress sitemaps (`/sitemaps.xml`, `/page-sitemap1.xml`, `/sitemaps_xsl.xsl`) to `/sitemap.xml`, 301s `www.` to the non-www apex, and sends `X-Robots-Tag: noindex` only on `*.vercel.app` hosts.
 - Sun Mesa (`/sun-mesa/`, `/projects/sun-mesa/`) is now a permanent redirect to `/projects/`.
