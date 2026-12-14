@@ -1805,3 +1805,58 @@ a.city-link {
 .lead-form button[type="submit"] { justify-self: start; }
 /* v3: keep the Hilltop sunset horizon in frame on the short page hero and the tile */
 img[src$="process-break-patio.webp"] { object-position: 50% 30%; }
+
+/* Blog: breadcrumbs, byline, and cost tables. Uses the same type and hairline as the rest of the site. */
+.crumbs { margin: 0 0 var(--space-md); font-size: var(--fs-small); }
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.crumbs li { color: var(--color-text-muted); }
+.crumbs li:not(:last-child)::after { content: "/"; margin-left: 0.55rem; color: var(--color-text-muted); }
+.crumbs a { color: var(--color-clay-text); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.byline { margin: 0 0 var(--space-sm); font-size: var(--fs-small); color: var(--color-text-muted); }
+.cost-table-wrap { margin-top: var(--space-md); overflow-x: auto; }
+.cost-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.cost-table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 0.65rem;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+.cost-table th,
+.cost-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.85rem;
+  border-bottom: var(--border-w) solid var(--color-hairline);
+}
+.cost-table th {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+.cost-table--money td:last-child,
+.cost-table--money th:last-child { text-align: right; white-space: nowrap; }
+.section--tinted .cost-table th,
+.section--tinted .cost-table td { border-bottom-color: rgba(15, 23, 42, 0.12); }
+.image-break figcaption {
+  max-width: var(--content-max);
+  margin: 0.6rem auto 0;
+  padding: 0 var(--space-md) var(--space-md);
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
