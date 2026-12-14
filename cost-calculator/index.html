@@ -219,6 +219,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div><b>18 years</b> building in the desert</div>
     <div><b>Fixed-price</b> contracts, no cost-plus</div>
     <div>CA License <b>#1145786</b></div>
+    <div style="grid-column:1 / -1"><a href="../blog/" style="color:inherit;text-decoration:underline">Blog</a></div>
   </footer>
 </div>
 
@@ -583,6 +584,7 @@ function renderIntro(){
         '<li><div><b>A phone consultation</b><span>We’ll call to walk you through your number and answer your questions. No obligation.</span></div></li>' +
       '</ul>' + action +
       '<p class="fine">Built for homeowners planning a $1M+ custom home in the High Desert and the Coachella Valley.</p>' +
+      '<p class="fine"><a href="../blog/yucca-valley-custom-home-cost/" style="color:inherit;text-decoration:underline">Building in Yucca Valley? Read the 2026 custom home cost guide.</a></p>' +
     '</section>';
   const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
   on('start', () => { track('ViewContent', { content_name:'Build Cost Estimator' }); forward('q', 0); });
