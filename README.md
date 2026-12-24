@@ -10,7 +10,7 @@ The client's live ad landing pages are not in this repository. They stay in [OWD
 
 ## Cost calculator (Dec 2026)
 
-- `/cost-calculator/` is the client's `DD-Build-Cost-Estimator-v4.7.html`, restyled to the site design system (`styles.css`, site header with logo, site footer). Questions, pricing and script are unchanged. It carries the standard Meta Pixel (`2036241113908440`); the calculator sends ViewContent and Lead through it. A newer client file must be restyled again, not pasted over. Contact-first capture is built but off: put a second GHL inbound webhook in `GHL_START_WEBHOOK_URL` (its workflow should only create the contact and alert Briana, no estimate email). Do not change the other SETTINGS values: the GHL webhook in it feeds the "Calculator Leads" workflow.
+- `/cost-calculator/` is the client's `DD-Build-Cost-Estimator-v4.7.html`, restyled to the site design system (`styles.css`, site header with logo, site footer). Questions, pricing and script are unchanged. It carries the standard Meta Pixel (`2036241113908440`); the calculator sends ViewContent and Lead through it. A newer client file must be restyled again, not pasted over. Do not touch its SETTINGS block: the GHL webhook in it feeds the "Calculator Leads" workflow.
 - It replaces the Planning Guide as the site's only lead magnet. Every guide button, link, form and footer item now points to `/cost-calculator/`.
 - `/planning-guide/` stays up but hidden (no links, no redirect, `noindex`, out of the sitemap): the guide follow-up emails still link to it.
 

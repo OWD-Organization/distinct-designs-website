@@ -261,7 +261,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
    ===================================================================== */
 const CONFIG = {
   GHL_WEBHOOK_URL: 'https://services.leadconnectorhq.com/hooks/M0maz1S3Bhkgiw0ntdG7/webhook-trigger/d87ddf3b-5947-4ebc-9c2b-c9d49c45612d',
-  GHL_START_WEBHOOK_URL: '',   // set this to ask for contact details BEFORE the questions (needs its own GHL workflow)
   META_PIXEL_ID:   '',          // leave blank: the website's own Meta pixel is used
   PHONE_DISPLAY:   '760-221-4290',
   PHONE_TEL:       '+17602214290',
@@ -286,7 +285,7 @@ function sitePixel(){
   try { if (window.parent !== window && typeof window.parent.fbq === 'function') return window.parent.fbq; } catch (e) {}
   return null;
 }
-function track(name, data){ if (DEMO) return; try { const f = sitePixel(); if (f) f('track', name, data || {}); } catch (e) {} }
+function track(name, data){ try { const f = sitePixel(); if (f) f('track', name, data || {}); } catch (e) {} }
 
 /* ---------- ad attribution carried into GHL ---------- */
 const UTM = (function(){
@@ -471,18 +470,14 @@ function esc(t){ return String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'
 function fmt(n){ return Number(n).toLocaleString('en-US'); }
 function money(n){ return n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1000) + 'K'; }
 
-const KEY = 'dd_build_estimator_v4_4' + (/demo=contacto/.test(location.search) ? '_demo' : '');
-const S = { view:'intro', cur:0, answers:{}, submitted:false, first:'', contact:null };
-// Preview-only demo: ?demo=contacto turns contact-first on and sends nothing (no GHL, no pixel).
-const DEMO = /(\.vercel\.app|^localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('demo') === 'contacto';
-const CONTACT_FIRST = DEMO || !!CONFIG.GHL_START_WEBHOOK_URL;
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({ cur:S.cur, answers:S.answers, submitted:S.submitted, first:S.first, contact:S.contact, t:Date.now() })); } catch (e) {} }
+const KEY = 'dd_build_estimator_v4_4';
+const S = { view:'intro', cur:0, answers:{}, submitted:false, first:'' };
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({ cur:S.cur, answers:S.answers, submitted:S.submitted, first:S.first, t:Date.now() })); } catch (e) {} }
 function load(){
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!d || typeof d.answers !== 'object' || !d.answers || Date.now() - (d.t || 0) > 2592e6) return;
     S.cur = d.cur | 0; S.answers = d.answers; S.submitted = !!d.submitted; S.first = typeof d.first === 'string' ? d.first : '';
-    S.contact = (d.contact && typeof d.contact.email === 'string') ? d.contact : null;
     sanitize();
   } catch (e) {}
 }
@@ -498,7 +493,7 @@ function sanitize(){
   S.answers = a;
   S.cur = Math.max(0, Math.min(S.cur, TOTAL - 1));
 }
-function resetAll(){ S.cur = 0; S.answers = {}; S.submitted = false; S.first = ''; S.contact = null; try { localStorage.removeItem(KEY); } catch (e) {} }
+function resetAll(){ S.cur = 0; S.answers = {}; S.submitted = false; S.first = ''; try { localStorage.removeItem(KEY); } catch (e) {} }
 function optOf(id){ const s = BY[id], v = S.answers[id]; return (s && s.opts && v != null) ? s.opts[v] : null; }
 function answered(s){ const a = S.answers[s.id]; if (s.type === 'slider') return true; if (s.type === 'multi') return Array.isArray(a); return a != null; }
 function answerText(s){
@@ -556,7 +551,6 @@ function forward(view, step){
 }
 function backTarget(){
   if (S.view === 'q') return S.cur > 0 ? { view:'q', step:S.cur - 1 } : { view:'intro', step:0 };
-  if (S.view === 'gate' && atStart()) return { view:'intro', step:0 };
   return { view:'q', step:TOTAL - 1 };
 }
 function goBack(){
@@ -574,22 +568,12 @@ window.addEventListener('popstate', e => {
   S.cur = Math.max(0, Math.min(st.step | 0, TOTAL - 1));
   S.view = st.view;
   if (S.view === 'gate' && S.submitted) { S.view = 'q'; S.cur = TOTAL - 1; }
-  if (S.view === 'gate' && S.contact) { S.view = 'q'; S.cur = 0; }
   if (S.view === 'result' && !S.submitted) S.view = 'gate';
   save(); draw();
 });
 function advance(){
   if (S.cur < TOTAL - 1) forward('q', S.cur + 1);
-  else if (S.submitted) forward('result');
-  else if (CONTACT_FIRST && S.contact) finish(S.contact);
-  else forward('gate');
-}
-function atStart(){ return CONTACT_FIRST && !S.contact && !Object.keys(S.answers).length; }
-function begin(){ track('ViewContent', { content_name:'Build Cost Estimator' }); if (atStart()) forward('gate'); else forward('q', 0); }
-function finish(ct){
-  sendLead(buildLead(ct, compute()), CONFIG.GHL_WEBHOOK_URL);
-  S.submitted = true; S.first = ct.first;
-  forward('result');
+  else forward(S.submitted ? 'result' : 'gate');
 }
 
 /* =====================================================================
@@ -635,10 +619,10 @@ function renderIntro(){
       '<p class="fine"><a href="../blog/yucca-valley-custom-home-cost/" style="color:inherit;text-decoration:underline">Building in Yucca Valley? Read the 2026 custom home cost guide.</a></p>' +
     '</section>';
   const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
-  on('start', begin);
+  on('start', () => { track('ViewContent', { content_name:'Build Cost Estimator' }); forward('q', 0); });
   on('resume', () => forward('q', S.cur));
   on('again', () => forward('result'));
-  on('over', () => { resetAll(); begin(); });
+  on('over', () => { resetAll(); track('ViewContent', { content_name:'Build Cost Estimator' }); forward('q', 0); });
 }
 
 function renderStep(){
@@ -719,20 +703,19 @@ function bindStep(s){
 }
 
 function renderGate(){
-  const first = atStart();
-  setProgress(first ? 'Before we start' : 'Last step', first ? 0 : TOTAL);
+  setProgress('Last step', TOTAL);
   stage.innerHTML =
-    '<h1 class="q" id="qh">' + (first ? 'Where should we send your estimate?' : 'Your estimate is ready.') + '</h1>' +
-    '<p class="sub">' + (first ? 'Add your details, then answer the questions. We’ll email your estimate and call to set up your phone consultation.' : 'Where should we send it? We’ll email it to you and call to set up your phone consultation.') + '</p>' +
+    '<h1 class="q" id="qh">Your estimate is ready.</h1>' +
+    '<p class="sub">Where should we send it? We’ll email it to you and call to set up your phone consultation.</p>' +
     '<form class="form" id="lf" novalidate>' +
       '<div class="field"><label for="f_first">First name</label><input id="f_first" name="first_name" autocomplete="given-name" aria-describedby="e_first"><span class="err" id="e_first"></span></div>' +
       '<div class="field"><label for="f_last">Last name</label><input id="f_last" name="last_name" autocomplete="family-name"></div>' +
       '<div class="field full"><label for="f_email">Email</label><input id="f_email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e_email"><span class="err" id="e_email"></span></div>' +
       '<div class="field full"><label for="f_phone">Mobile phone</label><input id="f_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e_phone"><span class="err" id="e_phone"></span></div>' +
-      '<p class="consent">By tapping ' + (first ? 'Continue' : 'Send my estimate') + ', you agree that Distinct Designs Construction may call, text, and email you about your project. Message and data rates may apply. Reply STOP to opt out. We never sell or share your information.</p>' +
-      '<button type="submit" class="btn wide" id="go">' + (first ? 'Continue' : 'Send my estimate') + '</button>' +
+      '<p class="consent">By tapping Send my estimate, you agree that Distinct Designs Construction may call, text, and email you about your project. Message and data rates may apply. Reply STOP to opt out. We never sell or share your information.</p>' +
+      '<button type="submit" class="btn wide" id="go">Send my estimate</button>' +
     '</form>' +
-    '<div class="back-row"><button type="button" class="link" id="back">' + (first ? 'Back' : 'Back to my answers') + '</button></div>';
+    '<div class="back-row"><button type="button" class="link" id="back">Back to my answers</button></div>';
   $('back').addEventListener('click', goBack);
   $('lf').addEventListener('submit', submitGate);
 }
@@ -753,14 +736,11 @@ function submitGate(e){
     if (!ok && !firstBad) firstBad = inp;
   });
   if (firstBad) { $(firstBad).focus(); return; }
-  const ct = { first, last, email, phone };
+  const c = compute();
+  sendLead(buildLead({ first, last, email, phone }, c));
   track('Lead', { content_name:'Build Cost Estimator' });
-  if (atStart()) {
-    S.contact = ct;
-    sendLead({ first_name:first, last_name:last, email, phone, lead_source:'Build Cost Estimator', stage:'started',
-               page_url: location.href.split('?')[0], submitted_at: new Date().toISOString(), ...UTM }, CONFIG.GHL_START_WEBHOOK_URL);
-    forward('q', 0);
-  } else finish(ct);
+  S.submitted = true; S.first = first;
+  forward('result');
 }
 
 function renderResult(){
@@ -821,8 +801,8 @@ function buildLead(ct, c){
   Object.keys(UTM).forEach(k => { L[k] = UTM[k]; });
   return L;
 }
-function sendLead(lead, url){
-  if (DEMO) { console.info('DEMO, not sent:', lead.stage || 'completed', lead); return; }
+function sendLead(lead){
+  const url = CONFIG.GHL_WEBHOOK_URL;
   if (!url || /^PASTE/.test(url)) { console.warn('Estimator: GHL webhook URL is not set, so this lead was not sent anywhere.', lead); return; }
   const asForm = () => {
     const body = new URLSearchParams();
