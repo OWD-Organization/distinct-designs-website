@@ -1866,3 +1866,7 @@ img[src$="process-break-patio.webp"] { object-position: 50% 30%; }
   font-size: var(--fs-small);
   color: var(--color-text-muted);
 }
+
+/* A section heading followed directly by its content had no gap. */
+.section > h2 + .prose,
+.section > h2 + .service-grid { margin-top: var(--space-md); }
