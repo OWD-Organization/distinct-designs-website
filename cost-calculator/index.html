@@ -8,10 +8,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="What will your custom home in the desert really cost?">
 <meta property="og:description" content="An all-in planning range for your build, sent to your inbox.">
-<meta name="theme-color" content="#16120D">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.jpg" type="image/jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
   =====================================================================
   DISTINCT DESIGNS CONSTRUCTION  |  BUILD COST ESTIMATOR  v4.7 (Dec 2026)
@@ -50,152 +51,117 @@
     All three are in SETTINGS.
   =====================================================================
 -->
+<link rel="stylesheet" href="../styles.css">
 <style>
-:root{
-  --ink:#16120D;--ink-2:#1D1812;--ink-3:#251E16;
-  --line:#352C22;--line-2:#4A3E31;
-  --plaster:#F2EDE4;--travertine:#D0C3AD;--dust:#A0937F;--dust-2:#7E7262;
-  --bronze:#C9A96E;--bronze-hi:#E3CC9B;--bronze-lo:#7F6A43;
-  --amber:#E2B57E;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--ink);color:var(--plaster);font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:6px}
-.page{max-width:620px;margin:0 auto;padding:22px 16px 40px}
-@media (min-width:720px){.page{padding:44px 24px 56px}}
+/* Calculator-only layer. Colors, type, radius, nav and footer come from ../styles.css. */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.calc{flex:1;width:100%;max-width:var(--content-narrow);margin:0 auto;padding:var(--space-md) var(--space-sm) var(--space-xl)}
+@media (min-width:720px){.calc{padding:var(--space-lg) var(--space-md) var(--space-xl)}}
+.calc button{font:inherit;color:inherit}
+.calc h1:focus,.calc #stage:focus{outline:none}
 
-/* header */
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px;min-height:20px}
-.brand{font-weight:600;font-size:13.5px;letter-spacing:.01em;color:var(--travertine)}
-.count{font-size:13.5px;color:var(--dust);font-variant-numeric:tabular-nums;white-space:nowrap}
-
-/* progress, drawn as a dimension string: one tick per section */
-.dim{position:relative;height:18px;margin:0 2px 30px}
+/* step counter + progress, one tick per section */
+.top{display:flex;justify-content:flex-end;min-height:20px;margin-bottom:var(--space-2xs)}
+.count{font-size:var(--fs-eyebrow);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+.dim{position:relative;height:18px;margin:0 2px var(--space-md)}
 .dim[hidden]{display:none}
-.dim-line{position:absolute;left:0;right:0;top:8px;height:1px;background:var(--line-2)}
-.dim-fill{position:absolute;left:0;top:7px;height:3px;width:0;background:var(--bronze);transition:width .35s ease}
-.dim-tick{position:absolute;top:2px;width:1px;height:14px;background:var(--line-2);transform:translateX(-.5px) rotate(45deg)}
-.dim-tick.done{background:var(--bronze)}
+.dim-line{position:absolute;left:0;right:0;top:8px;height:1px;background:var(--color-hairline)}
+.dim-fill{position:absolute;left:0;top:7px;height:3px;width:0;background:var(--color-clay);transition:width var(--dur-fast) var(--ease-editorial)}
+.dim-tick{position:absolute;top:2px;width:1px;height:14px;background:var(--color-hairline);transform:translateX(-.5px) rotate(45deg)}
+.dim-tick.done{background:var(--color-clay)}
 
 /* question */
-#stage{outline:none}
-.sec{font-size:14px;font-weight:600;color:var(--bronze);margin-bottom:10px}
-.q{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(27px,6.6vw,36px);line-height:1.12;letter-spacing:-.01em;margin-bottom:10px}
-.sub{font-size:15.5px;color:var(--dust);max-width:36em;margin-bottom:22px}
-.q + .opts,.q + .slide{margin-top:22px}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:15px 16px;cursor:pointer;transition:border-color .15s,background-color .15s}
-@media (hover:hover){.opt:hover{border-color:var(--line-2);background:var(--ink-3)}}
-.opt[aria-pressed="true"]{border-color:var(--bronze);background:var(--ink-3)}
-.mark{flex:0 0 20px;height:20px;margin-top:2px;border-radius:50%;border:1.5px solid var(--dust-2);display:grid;place-items:center;transition:background-color .15s,border-color .15s}
-.multi .mark{border-radius:5px}
+.sec{font-size:var(--fs-eyebrow);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--color-clay-text);margin-bottom:var(--space-xs)}
+.q{font-size:var(--fs-h2);margin-bottom:var(--space-xs)}
+.sub{color:var(--color-text-muted);max-width:46ch;margin-bottom:var(--space-md)}
+.q + .opts,.q + .slide{margin-top:var(--space-md)}
+.opts{display:flex;flex-direction:column;gap:var(--space-2xs)}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;background:var(--color-bg);border:var(--border-w) solid var(--color-hairline);border-radius:var(--radius);padding:var(--space-sm);cursor:pointer;transition:border-color .15s,background-color .15s,box-shadow .15s}
+@media (hover:hover){.opt:hover{border-color:var(--color-clay)}}
+.opt[aria-pressed="true"]{border-color:var(--color-clay);box-shadow:inset 0 0 0 1px var(--color-clay);background:#fbf8f1}
+.mark{flex:0 0 20px;height:20px;margin-top:2px;border-radius:50%;border:1.5px solid #8a94a6;display:grid;place-items:center}
+.multi .mark{border-radius:var(--radius)}
 .mark svg{width:12px;height:12px;opacity:0}
-.opt[aria-pressed="true"] .mark{background:var(--bronze);border-color:var(--bronze)}
+.opt[aria-pressed="true"] .mark{background:var(--color-clay);border-color:var(--color-clay)}
 .opt[aria-pressed="true"] .mark svg{opacity:1}
 .o-body{display:block;min-width:0}
-.o-name{display:block;font-weight:600;font-size:16px;line-height:1.35}
-.o-desc{display:block;font-size:14px;color:var(--dust);margin-top:3px;line-height:1.45}
-.tag{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.5;padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:1px;white-space:nowrap}
-.t-std{background:#2A231B;color:var(--dust)}
-.t-up{background:#212930;color:#AFC6D6}
-.t-est{background:#33281B;color:var(--bronze-hi)}
-.t-pop{background:rgba(201,169,110,.15);color:var(--bronze)}
-.t-pref{background:rgba(127,169,138,.14);color:#9CC3A5}
+.o-name{display:block;font-weight:600;line-height:1.35}
+.o-desc{display:block;font-size:var(--fs-small);color:var(--color-text-muted);margin-top:3px;line-height:1.5}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.6;padding:1px 8px;border-radius:var(--radius);margin-left:8px;vertical-align:1px;white-space:nowrap;border:var(--border-w) solid var(--color-hairline);color:var(--color-text-muted)}
+.t-up{background:var(--color-bg-sand);border-color:var(--color-bg-sand);color:var(--color-charcoal)}
+.t-est{background:var(--color-charcoal);border-color:var(--color-charcoal);color:var(--color-clay)}
+.t-pop,.t-pref{border-color:var(--color-clay);color:var(--color-clay-text)}
 
 /* square footage */
-.slide{margin-top:8px}
-.sval{font-family:'Fraunces',Georgia,serif;font-size:46px;font-weight:500;line-height:1;font-variant-numeric:lining-nums tabular-nums}
-.sval small{font-family:'Archivo',sans-serif;font-size:16px;color:var(--dust);font-weight:500;margin-left:8px}
-.srow{display:flex;align-items:center;gap:12px;margin-top:22px}
+.slide{margin-top:var(--space-2xs)}
+.sval{font-family:var(--font-display);font-size:3.25rem;font-weight:500;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.sval small{font-family:var(--font-body);font-size:1rem;color:var(--color-text-muted);margin-left:8px}
+.srow{display:flex;align-items:center;gap:var(--space-xs);margin-top:var(--space-md)}
 .srow input{flex:1;min-width:0}
-.nudge{flex:0 0 44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--ink-2);font-size:22px;line-height:1;cursor:pointer;color:var(--travertine)}
-.nudge:hover{border-color:var(--bronze)}
+.calc .nudge{flex:0 0 44px;height:44px;border-radius:var(--radius);border:var(--border-w) solid var(--color-charcoal);background:var(--color-bg);font-size:22px;line-height:1;cursor:pointer}
+.calc .nudge:hover{background:var(--color-charcoal);color:var(--color-text-on-dark)}
 input[type=range]{-webkit-appearance:none;appearance:none;height:30px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--bronze) var(--p,17%),var(--line-2) var(--p,17%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:var(--bronze);border:5px solid var(--ink);box-shadow:0 0 0 1px var(--bronze)}
-input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:var(--line-2)}
-input[type=range]::-moz-range-progress{height:3px;border-radius:3px;background:var(--bronze)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bronze);border:5px solid var(--ink);box-shadow:0 0 0 1px var(--bronze)}
-.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--dust-2);margin:6px 56px 0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--color-clay) var(--p,17%),var(--color-hairline) var(--p,17%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:var(--color-clay);border:5px solid var(--color-bg);box-shadow:0 0 0 1px var(--color-clay)}
+input[type=range]::-moz-range-track{height:3px;background:var(--color-hairline)}
+input[type=range]::-moz-range-progress{height:3px;background:var(--color-clay)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--color-clay);border:5px solid var(--color-bg);box-shadow:0 0 0 1px var(--color-clay)}
+.ticks{display:flex;justify-content:space-between;font-size:var(--fs-small);color:var(--color-text-muted);margin:6px 56px 0}
 
-/* navigation */
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--bronze);color:#1A140C;border:0;border-radius:10px;padding:15px 28px;font-weight:700;font-size:16px;line-height:1.1;cursor:pointer;text-decoration:none;text-align:center;transition:background-color .15s}
-.btn:hover{background:var(--bronze-hi)}
-.btn:disabled{opacity:.35;cursor:default}
-.btn.wide{width:100%}
-.link{background:none;border:0;cursor:pointer;color:var(--dust);font-size:15px;font-weight:500;padding:10px 2px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-2)}
-.link:hover{color:var(--plaster)}
-.skip{display:block;margin:12px auto 0}
+/* navigation buttons, matching .btn--primary */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);margin-top:var(--space-md)}
+.calc .btn{background:var(--color-clay);color:var(--color-on-accent);border-color:var(--color-clay);padding:1rem 1.75rem;line-height:1.1;cursor:pointer}
+.calc .btn:hover{background:var(--color-clay-dark);border-color:var(--color-clay-dark)}
+.calc .btn:disabled{opacity:.4;cursor:default}
+.calc .btn.wide{width:100%}
+.calc .link{background:none;border:0;cursor:pointer;color:var(--color-text-muted);font-size:var(--fs-small);font-weight:600;padding:10px 2px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--color-clay)}
+.calc .link:hover{color:var(--color-charcoal)}
+.calc .skip{display:block;margin:var(--space-xs) auto 0}
 
 /* intro */
-.intro .q{font-size:clamp(36px,9.4vw,56px);line-height:1.02;letter-spacing:-.018em;margin:6px 0 18px}
-.lede{font-size:17.5px;color:var(--travertine);max-width:33em}
-.gets{list-style:none;margin:28px 0;border-top:1px solid var(--line)}
-.gets li{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
-.gets li::before{content:"";width:7px;height:7px;margin:8px 0 0 3px;background:var(--bronze);transform:rotate(45deg)}
-.gets b{display:block;font-weight:600;font-size:16px}
-.gets span{display:block;font-size:14.5px;color:var(--dust);margin-top:2px}
-.fine{font-size:14px;color:var(--dust);margin-top:14px}
+.intro .q{font-size:var(--fs-hero);line-height:1.08;margin-bottom:var(--space-sm)}
+.lede{font-size:var(--fs-body-lg);color:var(--color-text-muted)}
+.gets{margin:var(--space-md) 0;border-top:var(--border-w) solid var(--color-hairline)}
+.gets li{display:grid;grid-template-columns:20px 1fr;gap:var(--space-xs);padding:var(--space-sm) 0;border-bottom:var(--border-w) solid var(--color-hairline)}
+.gets li::before{content:"";width:7px;height:7px;margin:10px 0 0 3px;background:var(--color-clay);transform:rotate(45deg)}
+.gets b{display:block}
+.gets span{display:block;font-size:var(--fs-small);color:var(--color-text-muted)}
+.fine{font-size:var(--fs-small);color:var(--color-text-muted);margin:var(--space-xs) 0 0}
 .resume{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
 
 /* contact step */
-.form{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:24px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm) var(--space-xs);margin-top:var(--space-md)}
 @media (max-width:520px){.form{grid-template-columns:1fr}}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field{display:flex;flex-direction:column;gap:var(--space-3xs);min-width:0}
 .field.full{grid-column:1/-1}
-.field label{font-size:14px;font-weight:500;color:var(--travertine)}
-.field input{width:100%;background:var(--ink);border:1px solid var(--line-2);border-radius:10px;padding:13px 14px;font:16px 'Archivo',sans-serif;color:var(--plaster)}
-.field input:focus{outline:none;border-color:var(--bronze)}
-.field input[aria-invalid="true"]{border-color:var(--amber)}
-.err{font-size:13.5px;color:var(--amber)}
+.field label{font-size:var(--fs-small);font-weight:600;letter-spacing:.02em;color:var(--color-text-muted)}
+.field input{width:100%;background:var(--color-bg);border:var(--border-w) solid #b7c2d1;border-radius:var(--radius);padding:var(--space-xs) var(--space-sm);font:var(--fs-body) var(--font-body);color:var(--color-text)}
+.field input:focus{outline:none;border-color:var(--color-clay);box-shadow:0 0 0 1px var(--color-clay)}
+.field input[aria-invalid="true"]{border-color:#b42318}
+.err{font-size:var(--fs-small);color:#b42318}
 .err:empty{display:none}
-.consent{grid-column:1/-1;font-size:12.5px;line-height:1.5;color:var(--dust-2)}
-.form .btn{grid-column:1/-1;margin-top:4px}
-.back-row{margin-top:10px}
+.consent{grid-column:1/-1;font-size:.8rem;line-height:1.55;color:var(--color-text-muted);margin:0}
+.form .btn{grid-column:1/-1}
+.back-row{margin-top:var(--space-2xs)}
 
 /* result */
-.hello{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(26px,6vw,34px);line-height:1.12;margin-bottom:26px}
-.span-cap{font-size:14px;color:var(--travertine);margin-bottom:12px}
-.span-figs{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.fig{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(38px,11.5vw,60px);line-height:.95;color:var(--bronze-hi);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;white-space:nowrap}
-.span-line{position:relative;height:1px;background:var(--bronze);margin-top:16px}
-.span-line::before,.span-line::after{content:"";position:absolute;top:-9px;width:1px;height:19px;background:var(--bronze);transform:rotate(45deg)}
-.span-line::before{left:0}
-.span-line::after{right:0}
-.psf{font-size:15.5px;color:var(--travertine);margin-top:16px}
-.psf b{color:var(--plaster);font-weight:600}
-.fit{margin-top:18px;padding:14px 16px;background:var(--ink-2);border-left:2px solid var(--bronze);border-radius:0 10px 10px 0;font-size:15px}
-.fit.above{border-left-color:var(--amber)}
-.recap{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--dust)}
-.recap p + p{margin-top:8px}
-.recap strong{color:var(--plaster);font-weight:600}
-.note{font-size:14px;color:var(--dust);margin-top:12px}
-.inbox{padding:16px 18px;background:var(--ink-2);border-left:2px solid var(--bronze);border-radius:0 10px 10px 0;font-size:16px;color:var(--travertine)}
-.inbox b{color:var(--plaster);font-weight:600}
-.inbox .fine{margin-top:10px}
-.h2{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:27px;line-height:1.15;margin:40px 0 6px}
-.steps{list-style:none;counter-reset:s;margin-top:10px}
-.steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:15px 0;border-top:1px solid var(--line)}
-.steps li::before{counter-increment:s;content:counter(s);font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.2;color:var(--bronze)}
-.steps b{display:block;font-size:16px;font-weight:600}
-.steps span{display:block;font-size:14.5px;color:var(--dust);margin-top:2px}
-.offer{margin-top:28px;border:1px solid var(--bronze-lo);border-radius:12px;padding:18px 18px 16px}
-.offer b{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:21px;line-height:1.22;color:var(--bronze-hi);margin-bottom:6px}
-.offer span{font-size:14.5px;color:var(--travertine)}
-.offer b:last-child{margin-bottom:0}
-.call{margin-top:30px}
-.call p{font-size:15px;color:var(--travertine);margin-bottom:12px}
-.sign{margin-top:24px;font-size:14.5px;color:var(--dust)}
-.after{margin-top:6px}
+.hello{font-size:var(--fs-h2);margin-bottom:var(--space-md)}
+.inbox{padding:var(--space-sm);background:var(--color-bg-sand);border-left:2px solid var(--color-clay)}
+.h2{font-size:var(--fs-h3);margin:var(--space-lg) 0 var(--space-2xs)}
+.steps{list-style:none;counter-reset:s;margin-top:var(--space-2xs)}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:var(--space-2xs);padding:var(--space-sm) 0;border-top:var(--border-w) solid var(--color-hairline)}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--font-display);font-size:1.6rem;line-height:1.1;color:var(--color-clay-text)}
+.steps b{display:block}
+.steps span{display:block;font-size:var(--fs-small);color:var(--color-text-muted)}
+.offer{margin-top:var(--space-md);border:var(--border-w) solid var(--color-clay);border-radius:var(--radius);padding:var(--space-sm)}
+.offer b{display:block;font-family:var(--font-display);font-weight:600;font-size:var(--fs-h3);line-height:1.25}
+.call{margin-top:var(--space-md)}
+.call p{margin-bottom:var(--space-xs)}
+.sign{margin-top:var(--space-md);font-size:var(--fs-small);color:var(--color-text-muted)}
 
 /* trust */
-.trust{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--dust)}
-.trust b{color:var(--travertine);font-weight:600}
-
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xs) var(--space-sm);margin-top:var(--space-xl);padding-top:var(--space-sm);border-top:var(--border-w) solid var(--color-hairline);font-size:var(--fs-small);color:var(--color-text-muted)}
+.trust b{color:var(--color-charcoal)}
 </style>
 <!-- Google tag (GA4 G-3X87Z4LFJS) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3X87Z4LFJS"></script>
@@ -205,11 +171,55 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2036241113908440&amp;ev=PageView&amp;noscript=1"></noscript>
 </head>
 <body>
-<div class="page">
-  <header class="top">
-    <div class="brand">Distinct Designs Construction</div>
+<a class="skip-link" href="#stage">Skip to content</a>
+<header class="site-nav" id="site-nav">
+  <div class="site-nav__inner">
+    <a href="../" class="site-nav__logo">
+      <img src="../images/logo-distinct-designs.webp" alt="Distinct Designs Construction" width="350" height="128">
+    </a>
+    <a class="btn btn--nav-primary site-nav__call" href="tel:+17602214290" aria-label="Call (760) 221-4290">
+      <svg class="site-nav__call-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+      <span>Call</span>
+    </a>
+    <nav class="site-nav__links" aria-label="Primary">
+      <div class="nav-dropdown">
+      <button type="button" class="nav-item nav-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="homes-menu">Luxury Custom Homes</button>
+      <div class="nav-dropdown__panel" id="homes-menu" role="menu" aria-label="Luxury Custom Homes">
+        <a class="nav-subitem" role="menuitem" href="../services/custom-home-build/">Custom Homes</a><a class="nav-subitem" role="menuitem" href="../services/custom-adu/">Guest Houses &amp; ADUs</a>
+      </div>
+    </div><a class="nav-item" href="../services/whole-home-remodel/">Luxury Remodels</a><a class="nav-item" href="../projects/">Portfolio</a><a class="nav-item" href="../our-process/">Our Process</a><div class="nav-dropdown">
+      <button type="button" class="nav-item nav-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="areas-menu">Service Areas</button>
+      <div class="nav-dropdown__panel" id="areas-menu" role="menu" aria-label="Service Areas">
+        <a class="nav-subitem" role="menuitem" href="../service-areas/palm-springs/">Palm Springs</a><a class="nav-subitem" role="menuitem" href="../service-areas/rancho-mirage/">Rancho Mirage</a><a class="nav-subitem" role="menuitem" href="../service-areas/palm-desert/">Palm Desert</a><a class="nav-subitem" role="menuitem" href="../service-areas/indian-wells/">Indian Wells</a><a class="nav-subitem" role="menuitem" href="../service-areas/la-quinta/">La Quinta</a><a class="nav-subitem" role="menuitem" href="../service-areas/yucca-valley/">Yucca Valley</a><a class="nav-subitem" role="menuitem" href="../service-areas/joshua-tree/">Joshua Tree</a>
+      </div>
+    </div><a class="nav-item" href="../about/">About</a></nav>
+    <div class="site-nav__actions">
+      <a class="btn btn--nav" href="tel:+17602214290">(760) 221-4290</a>
+      <a class="btn btn--nav-primary" href="../start-your-journey/">Start Your Journey</a>
+    </div>
+    <button class="site-nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav__mobile">
+      <span class="site-nav__toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="site-nav__toggle-label">Menu</span>
+    </button>
+  </div>
+  <nav class="site-nav__mobile" id="site-nav__mobile" aria-label="Mobile">
+    <div class="nav-dropdown is-open">
+      <button type="button" class="nav-item nav-dropdown__toggle" aria-expanded="true" aria-haspopup="true" aria-controls="homes-menu-mobile">Luxury Custom Homes</button>
+      <div class="nav-dropdown__panel" id="homes-menu-mobile" role="menu" aria-label="Luxury Custom Homes">
+        <a class="nav-subitem" role="menuitem" href="../services/custom-home-build/">Custom Homes</a><a class="nav-subitem" role="menuitem" href="../services/custom-adu/">Guest Houses &amp; ADUs</a>
+      </div>
+    </div><a class="nav-item" href="../services/whole-home-remodel/">Luxury Remodels</a><a class="nav-item" href="../projects/">Portfolio</a><a class="nav-item" href="../our-process/">Our Process</a><div class="nav-dropdown">
+      <button type="button" class="nav-item nav-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="areas-menu-mobile">Service Areas</button>
+      <div class="nav-dropdown__panel" id="areas-menu-mobile" role="menu" aria-label="Service Areas">
+        <a class="nav-subitem" role="menuitem" href="../service-areas/palm-springs/">Palm Springs</a><a class="nav-subitem" role="menuitem" href="../service-areas/rancho-mirage/">Rancho Mirage</a><a class="nav-subitem" role="menuitem" href="../service-areas/palm-desert/">Palm Desert</a><a class="nav-subitem" role="menuitem" href="../service-areas/indian-wells/">Indian Wells</a><a class="nav-subitem" role="menuitem" href="../service-areas/la-quinta/">La Quinta</a><a class="nav-subitem" role="menuitem" href="../service-areas/yucca-valley/">Yucca Valley</a><a class="nav-subitem" role="menuitem" href="../service-areas/joshua-tree/">Joshua Tree</a>
+      </div>
+    </div><a class="nav-item" href="../about/">About</a><a class="nav-item" href="../blog/">Blog</a><a class="btn btn--nav" href="tel:+17602214290">(760) 221-4290</a><a class="btn btn--primary" href="../start-your-journey/">Start Your Journey</a>
+  </nav>
+</header>
+<div class="calc">
+  <div class="top">
     <div class="count" id="count" aria-live="polite"></div>
-  </header>
+  </div>
   <div class="dim" id="dim" aria-hidden="true" hidden></div>
   <main id="stage" tabindex="-1">
     <noscript><p class="sub">This estimator needs JavaScript turned on. Call us at 760-221-4290 and we’ll walk you through your number.</p></noscript>
@@ -222,7 +232,29 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div style="grid-column:1 / -1"><a href="../blog/" style="color:inherit;text-decoration:underline">Blog</a></div>
   </footer>
 </div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__cols">
+      <div>
+        <img class="site-footer__logo" src="../images/site/distinct-web-white-300x112.png" alt="Distinct Designs Construction" width="300" height="112" loading="lazy">
+        <p class="site-footer__brand site-footer__company">Distinct Designs Construction · CA Lic. #1145786 · General liability &amp; workers' comp insured</p>
+        <p>Yucca Valley, CA · <a href="tel:+17602214290">(760) 221-4290</a> · <a href="mailto:nick@distinctdesignspro.com">nick@distinctdesignspro.com</a></p>
+        <p><a href="https://www.instagram.com/distinctdesignsconst/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61561101665757">Facebook</a> · <a href="https://www.yelp.com/biz/distinct-designs-yucca-valley-6">Yelp</a></p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <nav aria-label="Footer"><a href="../services/">Services</a><a href="../services/custom-home-build/">Custom Homes</a><a href="../services/custom-adu/">Guest Houses &amp; ADUs</a><a href="../services/whole-home-remodel/">Luxury Remodels</a><a href="../projects/">Portfolio</a><a href="../our-process/">Our Process</a><a href="../about/">About</a><a href="../blog/">Blog</a><a href="../cost-calculator/">Cost Calculator</a><a href="../partners/">Partners</a><a href="../start-your-journey/">Start Your Journey</a><a href="../privacy-policy/">Privacy</a><a href="../opt-out-preferences/">Opt-out preferences</a></nav>
+      </div>
+      <div>
+        <h2>Where we build</h2>
+        <p><a class="city-link" href="../service-areas/palm-springs/">Palm Springs</a> · <a class="city-link" href="../service-areas/rancho-mirage/">Rancho Mirage</a> · <a class="city-link" href="../service-areas/palm-desert/">Palm Desert</a> · <a class="city-link" href="../service-areas/indian-wells/">Indian Wells</a> · <a class="city-link" href="../service-areas/la-quinta/">La Quinta</a> · <a class="city-link" href="../service-areas/yucca-valley/">Yucca Valley</a> · <a class="city-link" href="../service-areas/joshua-tree/">Joshua Tree</a> · Pioneertown, and across the Coachella Valley and High Desert.</p>
+      </div>
+    </div>
+  </div>
+  <p class="site-footer__legal">&copy; <span id="year"></span> Distinct Designs Construction. All rights reserved. CA Lic. #1145786.</p>
+</footer>
 
+<script src="../script.js"></script>
 <script>
 /* =====================================================================
    SETTINGS: the only lines that need editing (see notes at top of file)
