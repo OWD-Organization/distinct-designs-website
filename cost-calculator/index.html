@@ -286,7 +286,7 @@ function sitePixel(){
   try { if (window.parent !== window && typeof window.parent.fbq === 'function') return window.parent.fbq; } catch (e) {}
   return null;
 }
-function track(name, data){ try { const f = sitePixel(); if (f) f('track', name, data || {}); } catch (e) {} }
+function track(name, data){ if (DEMO) return; try { const f = sitePixel(); if (f) f('track', name, data || {}); } catch (e) {} }
 
 /* ---------- ad attribution carried into GHL ---------- */
 const UTM = (function(){
@@ -471,9 +471,11 @@ function esc(t){ return String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'
 function fmt(n){ return Number(n).toLocaleString('en-US'); }
 function money(n){ return n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1000) + 'K'; }
 
-const KEY = 'dd_build_estimator_v4_4';
+const KEY = 'dd_build_estimator_v4_4' + (/demo=contacto/.test(location.search) ? '_demo' : '');
 const S = { view:'intro', cur:0, answers:{}, submitted:false, first:'', contact:null };
-const CONTACT_FIRST = !!CONFIG.GHL_START_WEBHOOK_URL;
+// Preview-only demo: ?demo=contacto turns contact-first on and sends nothing (no GHL, no pixel).
+const DEMO = /(\.vercel\.app|^localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('demo') === 'contacto';
+const CONTACT_FIRST = DEMO || !!CONFIG.GHL_START_WEBHOOK_URL;
 function save(){ try { localStorage.setItem(KEY, JSON.stringify({ cur:S.cur, answers:S.answers, submitted:S.submitted, first:S.first, contact:S.contact, t:Date.now() })); } catch (e) {} }
 function load(){
   try {
@@ -820,6 +822,7 @@ function buildLead(ct, c){
   return L;
 }
 function sendLead(lead, url){
+  if (DEMO) { console.info('DEMO, not sent:', lead.stage || 'completed', lead); return; }
   if (!url || /^PASTE/.test(url)) { console.warn('Estimator: GHL webhook URL is not set, so this lead was not sent anywhere.', lead); return; }
   const asForm = () => {
     const body = new URLSearchParams();
