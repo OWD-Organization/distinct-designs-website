@@ -1810,7 +1810,6 @@ a.city-link {
 .lead-section .lead-form__checks legend, .lead-section .lead-form .lead-form__check { color: var(--color-text-on-dark); }
 .lead-form button[type="submit"] { justify-self: start; }
 /* v3: keep the Hilltop sunset horizon in frame on the short page hero and the tile */
-img[src$="process-break-patio.webp"] { object-position: 50% 30%; }
 
 /* Blog: breadcrumbs, byline, and cost tables. Uses the same type and hairline as the rest of the site. */
 .crumbs { margin: 0 0 var(--space-md); font-size: var(--fs-small); }
