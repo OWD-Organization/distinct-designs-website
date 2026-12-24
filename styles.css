@@ -1347,6 +1347,12 @@ a.city-link {
   .hero--team { min-height: min(50vw, 85vh); }
 }
 
+/* Team photo with a two-line headline and buttons: keep the copy above the
+   faces instead of on top of them. */
+@media (min-width: 768px) {
+  .hero--copy-top { align-items: flex-start; min-height: calc(100svh - var(--nav-h)); }
+}
+
 /* Phones only. The photograph stays full-screen. Copy stays at the top
    (same 40px inset as before). The button group drops to the bottom of
    the hero, about 40px above the edge, with the photo between them.
