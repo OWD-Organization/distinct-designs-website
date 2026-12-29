@@ -10,7 +10,7 @@ The client's live ad landing pages are not in this repository. They stay in [OWD
 
 ## Cost calculator (Dec 2026)
 
-- `/cost-calculator/` is the client's `DD-Build-Cost-Estimator-v4.7.html`, restyled to the site design system (`styles.css`, site header with logo, site footer). Questions, pricing and script are unchanged. It carries the standard Meta Pixel (`2036241113908440`); the calculator sends ViewContent and Lead through it. A newer client file must be restyled again, not pasted over. It asks for contact details before the questions and posts twice to the same webhook (`stage` = `started`, then `completed`); the GHL workflow must send the estimate email only on `completed`. Do not touch its SETTINGS block: the GHL webhook in it feeds the "Calculator Leads" workflow.
+- `/cost-calculator/` is the client's `DD-Build-Cost-Estimator-v4.7.html`, restyled to the site design system (`styles.css`, site header with logo, site footer). Questions, pricing and script are unchanged. It carries the standard Meta Pixel (`1152869053765727`); the calculator sends ViewContent and Lead through it. A newer client file must be restyled again, not pasted over. It asks for contact details before the questions and posts twice to the same webhook (`stage` = `started`, then `completed`); the GHL workflow must send the estimate email only on `completed`. Do not touch its SETTINGS block: the GHL webhook in it feeds the "Calculator Leads" workflow.
 - It replaces the Planning Guide as the site's only lead magnet. Every guide button, link, form and footer item now points to `/cost-calculator/`.
 - `/planning-guide/` stays up but hidden (no links, no redirect, `noindex`, out of the sitemap): the guide follow-up emails still link to it.
 
@@ -52,6 +52,6 @@ Preview only. Not merged, no domain pointed. Built from "Distinct Designs Websit
 
 ## Tracking and launch redirects (Nov 2026)
 
-- Every HTML page loads GA4 `G-3X87Z4LFJS` from its own gtag.js snippet in the `<head>` (`gtag('config', 'G-3X87Z4LFJS')`). Pages that already had GA4 `G-ZN3C7W7TY1` and Google tag `GT-PLHFGS6K` still load that block too. Meta Pixel `2036241113908440` stays in the `<head>` (pixel `<noscript>` right after `<body>`). Add the same blocks to any new page. `/services/` had neither the earlier Google tag nor the pixel; `/cost-calculator/` had the pixel only. Both now load `G-3X87Z4LFJS`.
+- Every HTML page loads GA4 `G-3X87Z4LFJS` from its own gtag.js snippet in the `<head>` (`gtag('config', 'G-3X87Z4LFJS')`). Pages that already had GA4 `G-ZN3C7W7TY1` and Google tag `GT-PLHFGS6K` still load that block too. Meta Pixel `1152869053765727` stays in the `<head>` (pixel `<noscript>` right after `<body>`). Add the same blocks to any new page. `/services/` had neither the earlier Google tag nor the pixel (it now has the pixel); `/cost-calculator/` had the pixel only. Both now load `G-3X87Z4LFJS`.
 - `vercel.json` 301s the old WordPress sitemaps (`/sitemaps.xml`, `/page-sitemap1.xml`, `/sitemaps_xsl.xsl`) to `/sitemap.xml`, 301s `www.` to the non-www apex, and sends `X-Robots-Tag: noindex` only on `*.vercel.app` hosts.
 - Sun Mesa (`/sun-mesa/`, `/projects/sun-mesa/`) is now a permanent redirect to `/projects/`.
