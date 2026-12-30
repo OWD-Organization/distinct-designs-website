@@ -1347,6 +1347,12 @@ a.city-link {
   .hero--team { min-height: min(50vw, 85vh); }
 }
 
+/* Team photo with a two-line headline and buttons: keep the copy above the
+   faces instead of on top of them. */
+@media (min-width: 768px) {
+  .hero--copy-top { align-items: flex-start; min-height: calc(100svh - var(--nav-h)); }
+}
+
 /* Phones only. The photograph stays full-screen. Copy stays at the top
    (same 40px inset as before). The button group drops to the bottom of
    the hero, about 40px above the edge, with the photo between them.
@@ -1804,7 +1810,6 @@ a.city-link {
 .lead-section .lead-form__checks legend, .lead-section .lead-form .lead-form__check { color: var(--color-text-on-dark); }
 .lead-form button[type="submit"] { justify-self: start; }
 /* v3: keep the Hilltop sunset horizon in frame on the short page hero and the tile */
-img[src$="process-break-patio.webp"] { object-position: 50% 30%; }
 
 /* Blog: breadcrumbs, byline, and cost tables. Uses the same type and hairline as the rest of the site. */
 .crumbs { margin: 0 0 var(--space-md); font-size: var(--fs-small); }
@@ -1860,3 +1865,7 @@ img[src$="process-break-patio.webp"] { object-position: 50% 30%; }
   font-size: var(--fs-small);
   color: var(--color-text-muted);
 }
+
+/* A section heading followed directly by its content had no gap. */
+.section > h2 + .prose,
+.section > h2 + .service-grid { margin-top: var(--space-md); }
