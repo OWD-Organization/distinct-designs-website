@@ -3,11 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What Will Your Custom Home Cost? | Distinct Designs Construction</title>
-<meta name="description" content="Answer 35 quick questions and get an all-in planning range for your custom home in the High Desert or Coachella Valley, sent to your inbox. Distinct Designs Construction, CA Lic #1145786.">
+<title>Home Builder Costs in Coachella, CA | Distinct Designs</title>
+<meta name="description" content="Comparing affordable home builders in Coachella, CA? Get an all-in planning range for your custom home in the Coachella Valley or High Desert.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="What will your custom home in the desert really cost?">
-<meta property="og:description" content="An all-in planning range for your build, sent to your inbox.">
+<meta property="og:title" content="Home Builder Costs in Coachella, CA | Distinct Designs">
+<meta property="og:description" content="Comparing affordable home builders in Coachella, CA? Get an all-in planning range for your custom home in the Coachella Valley or High Desert.">
+<link rel="canonical" href="https://distinctdesignsconstruction.com/cost-calculator/">
+<meta property="og:url" content="https://distinctdesignsconstruction.com/cost-calculator/">
+<meta property="og:site_name" content="Distinct Designs Construction">
+<meta property="og:image" content="https://distinctdesignsconstruction.com/images/site/Custom-Desert-Home.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://distinctdesignsconstruction.com/cost-calculator/#webpage",
+      "url": "https://distinctdesignsconstruction.com/cost-calculator/",
+      "name": "Home Builder Costs in Coachella, CA | Distinct Designs",
+      "description": "Comparing affordable home builders in Coachella, CA? Get an all-in planning range for your custom home in the Coachella Valley or High Desert.",
+      "inLanguage": "en-US",
+      "about": {
+        "@id": "https://distinctdesignsconstruction.com/#business"
+      },
+      "breadcrumb": {
+        "@id": "https://distinctdesignsconstruction.com/cost-calculator/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://distinctdesignsconstruction.com/cost-calculator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://distinctdesignsconstruction.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cost Calculator",
+          "item": "https://distinctdesignsconstruction.com/cost-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#16120D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,6 +185,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .fine{font-size:14px;color:var(--dust);margin-top:14px}
 .resume{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
 
+/* static page heading and supporting copy */
+.calc-heading{font-size:clamp(36px,9.4vw,56px);line-height:1.02;letter-spacing:-.018em;margin:6px 0 18px}
+.calc-heading.is-compact{font-size:20px;line-height:1.2;color:var(--travertine);margin:0 0 24px}
+.calc-info{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.calc-info h2{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:27px;line-height:1.15;margin-bottom:16px}
+.calc-info p{margin-bottom:14px;color:var(--travertine)}
+.calc-info a{color:inherit;text-decoration:underline}
+.calc-info[hidden]{display:none}
+
 /* contact step */
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:24px}
 @media (max-width:520px){.form{grid-template-columns:1fr}}
@@ -211,9 +264,19 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="count" id="count" aria-live="polite"></div>
   </header>
   <div class="dim" id="dim" aria-hidden="true" hidden></div>
-  <main id="stage" tabindex="-1">
+  <div class="intro calc-static-heading">
+    <h1 class="q calc-heading" id="calculator-heading">What will your custom home in the Coachella Valley cost?</h1>
+    <p class="lede" id="calculator-lede">Thirty-five quick questions about your land, your home, and your finishes. Then we email you an all-in planning range for your build, priced the way we price our own homes. No teaser numbers.</p>
+  </div>
+  <main id="stage" tabindex="-1" aria-labelledby="calculator-heading">
     <noscript><p class="sub">This estimator needs JavaScript turned on. Call us at 760-221-4290 and we’ll walk you through your number.</p></noscript>
   </main>
+  <section class="calc-info" id="calculator-info" aria-labelledby="calculator-info-heading">
+    <h2 id="calculator-info-heading">Comparing home builders in Coachella, CA</h2>
+    <p>If you're comparing affordable home builders in Coachella, CA, look at what each price includes. This calculator covers design, engineering, permits, and site work, not just the house. Distinct Designs Construction builds custom homes from $1M across the Coachella Valley and the High Desert.</p>
+    <p>Before construction begins, we price materials, design details, and architectural decisions against your budget. If part of the design needs to change, we present alternatives before you commit.</p>
+    <p><a href="/services/custom-home-build/">Explore our custom home building service</a> or read our guide to <a href="/guides/custom-home-builder-1/">building a custom home in the desert</a>.</p>
+  </section>
   <footer class="trust">
     <div><b>Third-generation</b> builder</div>
     <div><b>18 years</b> building in the desert</div>
@@ -560,6 +623,10 @@ function setProgress(label, done){
   dim.querySelectorAll('.dim-tick').forEach(t => t.classList.toggle('done', +t.dataset.at <= done));
 }
 function draw(){
+  const isIntro = !['q','gate','result'].includes(S.view);
+  $('calculator-heading').classList.toggle('is-compact', !isIntro);
+  $('calculator-lede').hidden = !isIntro;
+  $('calculator-info').hidden = !isIntro;
   if (S.view === 'q') renderStep();
   else if (S.view === 'gate') renderGate();
   else if (S.view === 'result') renderResult();
@@ -577,8 +644,6 @@ function renderIntro(){
   else action = '<button type="button" class="btn wide" id="start">Start my estimate</button>';
   stage.innerHTML =
     '<section class="intro">' +
-      '<h1 class="q">What will your custom home in the desert really cost?</h1>' +
-      '<p class="lede">Thirty-five quick questions about your land, your home, and your finishes. Then we email you an all-in planning range for your build, priced the way we price our own homes. No teaser numbers.</p>' +
       '<ul class="gets">' +
         '<li><div><b>Your all-in estimate, by email</b><span>Design, engineering, permits, and site work included, not just the house.</span></div></li>' +
         '<li><div><b>A phone consultation</b><span>We’ll call to walk you through your number and answer your questions. No obligation.</span></div></li>' +
@@ -596,7 +661,7 @@ function renderIntro(){
 function renderStep(){
   const s = STEPS[S.cur];
   setProgress('Step ' + (S.cur + 1) + ' of ' + TOTAL, S.cur);
-  let h = '<div class="sec">' + s.section + '</div><h1 class="q" id="qh">' + s.q + '</h1>';
+  let h = '<div class="sec">' + s.section + '</div><h2 class="q" id="qh">' + s.q + '</h2>';
   if (s.sub) h += '<p class="sub">' + s.sub + '</p>';
   if (s.type === 'slider') {
     const v = S.answers[s.id] != null ? S.answers[s.id] : s.def;
@@ -673,7 +738,7 @@ function bindStep(s){
 function renderGate(){
   setProgress('Last step', TOTAL);
   stage.innerHTML =
-    '<h1 class="q" id="qh">Your estimate is ready.</h1>' +
+    '<h2 class="q" id="qh">Your estimate is ready.</h2>' +
     '<p class="sub">Where should we send it? We’ll email it to you and call to set up your phone consultation.</p>' +
     '<form class="form" id="lf" novalidate>' +
       '<div class="field"><label for="f_first">First name</label><input id="f_first" name="first_name" autocomplete="given-name" aria-describedby="e_first"><span class="err" id="e_first"></span></div>' +
@@ -714,7 +779,7 @@ function submitGate(e){
 function renderResult(){
   setProgress('Check your email', TOTAL);
   let h =
-    '<h1 class="hello" id="qh">' + (S.first ? 'Check your email, ' + esc(S.first) + '.' : 'Check your email.') + '</h1>' +
+    '<h2 class="hello" id="qh">' + (S.first ? 'Check your email, ' + esc(S.first) + '.' : 'Check your email.') + '</h2>' +
     '<div class="inbox">' +
       '<p>We just sent you a short email from Nick at Distinct Designs. Reply <b>“send it”</b> and we’ll send your estimate right over.</p>' +
       '<p class="fine">Don’t see it in a few minutes? Check your spam or promotions folder.</p>' +
