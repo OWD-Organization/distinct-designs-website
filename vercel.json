@@ -13,6 +13,26 @@
       "permanent": true
     },
     {
+      "source": "/guides/custom-home-builder-2{/}?",
+      "destination": "/guides/custom-home-builder-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/custom-home-builder-2/index.html",
+      "destination": "/guides/custom-home-builder-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/custom-home-builder-3{/}?",
+      "destination": "/guides/custom-home-builder-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/custom-home-builder-3/index.html",
+      "destination": "/guides/custom-home-builder-1/",
+      "statusCode": 301
+    },
+    {
       "source": "/services/remodels{/}?",
       "destination": "/services/whole-home-remodel/",
       "permanent": true
@@ -84,13 +104,13 @@
     },
     {
       "source": "/custom-home-builder-2{/}?",
-      "destination": "/guides/custom-home-builder-2/",
-      "permanent": true
+      "destination": "/guides/custom-home-builder-1/",
+      "statusCode": 301
     },
     {
       "source": "/custom-home-builder-3{/}?",
-      "destination": "/guides/custom-home-builder-3/",
-      "permanent": true
+      "destination": "/guides/custom-home-builder-1/",
+      "statusCode": 301
     },
     {
       "source": "/projects/sun-mesa{/}?",
@@ -165,6 +185,15 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
         }
       ]
     }
